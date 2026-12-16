@@ -13,7 +13,7 @@ import { API_ENDPOINTS } from "./endpoints";
 //   '나가기'에서만 leave()로 구독을 취소한다. 연결 종료(DISCONNECT)는 나가기가 아니다
 // - 메시지 보내기: /pub/chat/{roomId} 에 { message }
 //
-// Vercel rewrite는 WebSocket을 넘기지 못하므로 API_URL로 직접 접속한다 (서버 허용 Origin "*")
+// /api 프록시를 거치지 않고 API_URL로 직접 접속한다 (서버 허용 Origin "*")
 
 export type ChatSocketEvent =
   | { type: "message"; message: ChatMessage }
