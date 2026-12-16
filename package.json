@@ -9,8 +9,8 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "preview:worker": "yarn build && wrangler dev",
-    "deploy": "yarn build && wrangler deploy"
+    "preview:worker": "wrangler dev",
+    "deploy": "wrangler deploy"
   },
   "dependencies": {
     "@stomp/stompjs": "^7.5.0",
