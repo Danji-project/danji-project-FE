@@ -14,6 +14,7 @@ export interface FeedSummary {
   feedId: number;
   memberId: number;
   nickName: string;
+  feedType: FeedType;
   title: string;
   contents: string;
   localDateTime: string;
@@ -24,6 +25,9 @@ export interface FeedSummary {
   thumbnailFileUrl: string | null;
   isReacted: boolean;
 }
+
+/** 목록 한 줄을 그리는 데 필요한 값 (즐겨찾기 응답에는 feedType이 없다) */
+export type FeedItemData = Omit<FeedSummary, "feedType">;
 
 interface FeedListResponse {
   feedDtoList: FeedSummary[];
@@ -56,20 +60,21 @@ export interface FeedForm {
 
 export const feedKeys = {
   all: ["feeds"] as const,
-  list: (apartmentId: number, sort: FeedSort) => ["feeds", "list", apartmentId, sort] as const,
+  list: (apartmentId: number, sort: FeedSort, feedType: FeedType) =>
+    ["feeds", "list", apartmentId, sort, feedType] as const,
   detail: (feedId: number) => ["feeds", "detail", feedId] as const,
 };
 
 // 피드 목록. 커서는 마지막 글의 작성 시각이고, 서버가 "이하(<=)"로 조회해
 // 경계의 글이 다음 페이지에 다시 오므로 feedId로 중복을 걸러 쓴다.
-// 인기순은 날짜 커서와 맞지 않아 첫 페이지만 받는다
-export const useFeedList = (apartmentId: number, sort: FeedSort) =>
+// 인기순은 날짜 커서와 맞지 않아 첫 페이지만 받는다. feedType: 일반글(FEED) / 공지사항(NOTICE)
+export const useFeedList = (apartmentId: number, sort: FeedSort, feedType: FeedType) =>
   useInfiniteQuery({
-    queryKey: feedKeys.list(apartmentId, sort),
+    queryKey: feedKeys.list(apartmentId, sort, feedType),
     queryFn: async ({ pageParam }) => {
       const res = await apiClient.get<ApiResponse<FeedListResponse>>(
         API_ENDPOINTS.COMMUNITY.FEEDS,
-        { params: { apartmentId, sort, cursorDate: pageParam } }
+        { params: { apartmentId, sort, feedType, cursorDate: pageParam } }
       );
       return res.data.data;
     },

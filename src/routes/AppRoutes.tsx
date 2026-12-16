@@ -40,9 +40,9 @@ const AppRoutes = () => {
       {/* 단지상세: 탭마다 하위 라우트 */}
       <Route path="/apart-info/:apartmentId" element={<ApartDetailLayout />}>
         <Route index element={<ApartInfoTab />} />
-        <Route path="community" element={<CommunityTab />} />
+        <Route path="community" element={<CommunityTab key="community" />} />
         <Route path="facility" element={<PreparingTab title="시설 정보는 준비 중이에요" />} />
-        <Route path="notice" element={<PreparingTab title="공지사항은 준비 중이에요" />} />
+        <Route path="notice" element={<CommunityTab key="notice" feedType="NOTICE" />} />
       </Route>
 
       {/* 로그인 필요 (상세·댓글은 서버가 로그인 사용자 기준으로 응답) */}
