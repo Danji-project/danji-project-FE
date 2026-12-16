@@ -4,6 +4,7 @@ import ApartInfoTab from "@/pages/apart-detail/ApartInfoTab";
 import CommunityTab from "@/pages/apart-detail/CommunityTab";
 import PreparingTab from "@/pages/apart-detail/PreparingTab";
 import ApartSetting from "@/pages/apart-setting/ApartSetting";
+import Bookmarks from "@/pages/bookmarks/Bookmarks";
 import ChatHome from "@/pages/chat-home/ChatHome";
 import ChatRoom from "@/pages/chat-room/ChatRoom";
 import FeedDetail from "@/pages/feed-detail/FeedDetail";
@@ -57,11 +58,15 @@ const AppRoutes = () => {
         path="/apart-info/:apartmentId/write/:feedId"
         element={<ProtectedRoute element={<FeedWrite />} />}
       />
+      {/* 단지 id 없이 여는 글 (즐겨찾기 목록 등) */}
+      <Route path="/feeds/:feedId" element={<ProtectedRoute element={<FeedDetail />} />} />
+      <Route path="/feeds/:feedId/edit" element={<ProtectedRoute element={<FeedWrite />} />} />
       <Route path="/chatting" element={<ProtectedRoute element={<ChatHome />} />} />
       <Route path="/chatting/room/:roomId" element={<ProtectedRoute element={<ChatRoom />} />} />
       <Route path="/my-page" element={<ProtectedRoute element={<MyPage />} />} />
       <Route path="/my-page/profile" element={<ProtectedRoute element={<ProfileEdit />} />} />
       <Route path="/apart-setting" element={<ProtectedRoute element={<ApartSetting />} />} />
+      <Route path="/bookmarks" element={<ProtectedRoute element={<Bookmarks />} />} />
       <Route path="/settings" element={<ProtectedRoute element={<Settings />} />} />
       <Route path="/settings/withdraw" element={<ProtectedRoute element={<Withdraw />} />} />
       {/* 탈퇴 직후 로그아웃 상태에서 보는 화면 */}

@@ -9,6 +9,7 @@ import { useCreateFeed, useFeedDetail, useUpdateFeed, type FeedDetail } from "@/
 import Header from "@/layouts/Header";
 import PageLayout from "@/layouts/PageLayout";
 import { getErrorMessage } from "@/utils/apiError";
+import { feedDetailPath } from "@/utils/feedPath";
 import { findForbiddenWords } from "@/utils/forbiddenWords";
 import ImagePicker, { type ExistingImage } from "./ImagePicker";
 import styles from "./FeedWrite.module.scss";
@@ -65,7 +66,7 @@ const FeedWriteForm = ({ apartmentId, original }: FeedWriteFormProps) => {
   const pending = createFeed.isPending || updateFeed.isPending;
   const canSubmit = title.trim() !== "" && contents.trim() !== "" && forbidden.length === 0 && !pending;
 
-  const detailPath = (id: number) => `/apart-info/${apartmentId}/detail/${id}`;
+  const detailPath = (id: number) => feedDetailPath(id, apartmentId);
 
   const submit = () => {
     if (!canSubmit) return;

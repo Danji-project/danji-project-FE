@@ -8,6 +8,7 @@ import { useFeedList, type FeedSort } from "@/hooks/useFeeds";
 import { useInfiniteScroll } from "@/hooks/useInfiniteScroll";
 import { useAuthStore } from "@/stores/useAuthStore";
 import { getErrorMessage } from "@/utils/apiError";
+import { feedDetailPath } from "@/utils/feedPath";
 import { useApartDetail } from "./apartDetailContext";
 import styles from "./CommunityTab.module.scss";
 
@@ -59,7 +60,7 @@ const CommunityTab = () => {
         <ul>
           {feeds.map((feed) => (
             <li key={feed.feedId}>
-              <FeedItem feed={feed} to={`/apart-info/${apartmentId}/detail/${feed.feedId}`} />
+              <FeedItem feed={feed} to={feedDetailPath(feed.feedId, apartmentId)} />
             </li>
           ))}
         </ul>

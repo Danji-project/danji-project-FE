@@ -14,6 +14,7 @@ import { getErrorMessage } from "@/utils/apiError";
 import styles from "./MyPage.module.scss";
 
 const MENU = [
+  { label: "즐겨찾기", to: "/bookmarks" },
   { label: "채팅", to: "/chatting" },
   { label: "설정", to: "/settings" },
 ];

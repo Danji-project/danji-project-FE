@@ -1,0 +1,32 @@
+@use "@/styles/typography" as t;
+
+.bookmarks {
+  &__body {
+    padding: var(--page-padding-top) var(--page-padding-x) var(--space-24);
+  }
+
+  &__status {
+    @include t.typo("body-03-rg");
+    padding: var(--space-20);
+    color: var(--color-text-disabled01);
+    text-align: center;
+  }
+
+  &__feed {
+    position: relative;
+  }
+
+  // 글 오른쪽 아래 스크랩 해제 버튼 (오른쪽 위 썸네일과 겹치지 않게)
+  &__remove {
+    position: absolute;
+    bottom: var(--space-12);
+    right: var(--page-padding-x);
+    display: flex;
+    color: var(--color-primary-500);
+
+    svg {
+      width: var(--icon-24);
+      height: var(--icon-24);
+    }
+  }
+}
