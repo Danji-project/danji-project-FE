@@ -1,0 +1,42 @@
+@use "@/styles/typography" as t;
+
+.search-init {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+  padding-bottom: var(--space-24);
+
+  &__suggestions {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__suggestion {
+    @include t.typo("body-01-rg");
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+    width: 100%;
+    padding: var(--space-12) 0;
+    color: var(--color-text-main);
+    text-align: left;
+
+    svg {
+      flex-shrink: 0;
+      width: var(--icon-16);
+      height: var(--icon-16);
+      color: var(--color-text-disabled01);
+    }
+
+    span {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    mark {
+      background: none;
+      color: var(--color-blue);
+    }
+  }
+}

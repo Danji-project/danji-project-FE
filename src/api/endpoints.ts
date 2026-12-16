@@ -18,9 +18,20 @@ export const API_ENDPOINTS = {
     SEND_CODE: "/mail/certification-code/send",
     VERIFY_CODE: "/mail/certification-code/verify",
   },
-  APARTMENT: "/apartment",
-  SEARCH: "/search",
-  BOOKMARKS: "/bookmarks",
+  APARTMENT: {
+    BASE: "/apartment",
+    DETAIL: (apartmentId: number) => `/apartment/${apartmentId}`,
+  },
+  SEARCH: {
+    APARTMENTS: "/search",
+    POPULAR_KEYWORDS: "/search/popular-keywords",
+    RECENT_KEYWORDS: "/search/recent-keywords",
+    RECENT_APARTMENTS: "/search/recent-apartment",
+  },
+  BOOKMARKS: {
+    APARTMENTS: "/bookmarks/apartments",
+    APARTMENT: (apartmentId: number) => `/bookmarks/apartments/${apartmentId}`,
+  },
   COMMUNITY: {
     FEEDS: "/community/feeds",
   },

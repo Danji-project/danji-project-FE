@@ -1,0 +1,121 @@
+@use "@/styles/typography" as t;
+
+.side-nav {
+  display: flex;
+  flex-direction: column;
+  width: var(--side-nav-width);
+  height: 100%;
+  padding: var(--space-12) var(--page-padding-x) var(--space-24);
+  overflow-y: auto;
+  background-color: var(--color-bg-white);
+  animation: side-nav-in 0.2s ease-out;
+
+  &__dim {
+    position: absolute;
+    inset: 0;
+    z-index: var(--z-overlay);
+    display: flex;
+    justify-content: flex-end;
+    background-color: var(--color-dim);
+  }
+
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--header-height);
+  }
+
+  &__title {
+    @include t.typo("title-04-sb");
+    color: var(--color-text-main);
+  }
+
+  &__close {
+    display: flex;
+    color: var(--color-text-main);
+
+    svg {
+      width: var(--icon-24);
+      height: var(--icon-24);
+    }
+  }
+
+  &__profile {
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+    padding: var(--space-16) 0 var(--space-20);
+    border-bottom: 1px solid var(--color-stroke);
+  }
+
+  &__avatar {
+    flex-shrink: 0;
+    width: var(--space-40);
+    height: var(--space-40);
+    border-radius: var(--radius-full);
+    color: var(--color-primary-300);
+    object-fit: cover;
+  }
+
+  &__profile-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &__nickname {
+    @include t.typo("body-01-sb");
+    color: var(--color-text-main);
+  }
+
+  &__apart {
+    @include t.typo("body-04-rg");
+    overflow: hidden;
+    color: var(--color-text-sub02);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  &__apart-register {
+    @include t.typo("body-04-sb");
+    align-self: flex-start;
+    color: var(--color-blue);
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-8) 0;
+  }
+
+  &__item {
+    @include t.typo("body-01-rg");
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: var(--space-12) 0;
+    color: var(--color-text-main);
+
+    svg {
+      width: var(--icon-16);
+      height: var(--icon-16);
+      color: var(--color-text-disabled02);
+    }
+  }
+
+  &__logout {
+    @include t.typo("body-02-rg");
+    align-self: flex-start;
+    margin-top: auto;
+    color: var(--color-text-sub02);
+    text-decoration: underline;
+  }
+}
+
+@keyframes side-nav-in {
+  from {
+    transform: translateX(100%);
+  }
+}

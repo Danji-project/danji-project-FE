@@ -40,6 +40,8 @@
 
   // 가정값: Figma 미확인 (DESIGN_TOKENS §7)
   --color-dim: rgba(0, 0, 0, 0.5);
+  --color-image-overlay: rgba(17, 17, 17, 0.45); // 사진 위 칩·버튼 배경
+  --color-glass-bg: rgba(255, 255, 255, 0.6); // 카테고리 카드 배경
 
   // effect
   --shadow-blue: 0 0 2px rgba(59, 104, 255, 0.35);
@@ -63,6 +65,10 @@
   --sheet-padding-x: 40px;
   --popup-width: 330px;
   --side-nav-width: 245px;
+  --apart-card-width: 167px;
+  --apart-card-height: 242px;
+  --apart-card-image-height: 140px; // 가정값
+  --category-card-height: 88px; // 가정값
 
   // spacing
   --space-2: 2px;

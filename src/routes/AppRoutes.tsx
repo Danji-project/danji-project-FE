@@ -7,14 +7,19 @@ import RegisterAccount from "@/pages/register-account/RegisterAccount";
 import RegisterEmail from "@/pages/register-email/RegisterEmail";
 import RegisterSuccess from "@/pages/register-success/RegisterSuccess";
 import ResetPassword from "@/pages/reset-password/ResetPassword";
+import SearchInit from "@/pages/search-init/SearchInit";
+import SearchResult from "@/pages/search-result/SearchResult";
 import UiPreview from "@/pages/ui-preview/UiPreview";
 import AuthRoutes from "./AuthRoutes";
 
 const AppRoutes = () => {
   return (
     <Routes>
-      {/* 임시 메인 (4단계에서 교체). 비로그인이면 /login 으로 */}
+      {/* 로그인 여부와 관계없이 볼 수 있는 화면 */}
       <Route path="/" element={<MainPage />} />
+      <Route path="/search" element={<Navigate to="/search/search-init" replace />} />
+      <Route path="/search/search-init" element={<SearchInit />} />
+      <Route path="/search/result" element={<SearchResult />} />
 
       {/* 비로그인 전용 */}
       <Route element={<AuthRoutes />}>

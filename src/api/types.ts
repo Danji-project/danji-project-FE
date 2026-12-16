@@ -32,3 +32,17 @@ export type HttpStatus = (typeof HttpStatus)[keyof typeof HttpStatus];
 
 // 인증 메일 용도 (MailType)
 export type MailType = "SIGN_UP" | "FIND_PASSWORD";
+
+// 단지 요약 (검색 결과·최근 본 단지 카드)
+// ApartmentSearchResponse / RecentViewedApartment
+export interface ApartmentSummary {
+  id: number;
+  name: string;
+  region: string;
+  location: string;
+  totalUnit: number;
+  buildingCount: number;
+  thumbnailFileUrl: string | null;
+  /** 검색 결과에만 있음. 비로그인이면 false */
+  isBookmarked?: boolean;
+}
