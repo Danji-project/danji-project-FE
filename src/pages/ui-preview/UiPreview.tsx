@@ -1,4 +1,8 @@
 import { useState } from "react";
+import type { ApartmentSummary } from "@/api/types";
+import ApartCard from "@/components/common/apart-card/ApartCard";
+import ApartCardGrid from "@/components/common/apart-card/ApartCardGrid";
+import ApartCardSkeleton from "@/components/common/apart-card/ApartCardSkeleton";
 import Badge from "@/components/common/badge/Badge";
 import BottomSheet from "@/components/common/bottom-sheet/BottomSheet";
 import Button from "@/components/common/button/Button";
@@ -13,6 +17,12 @@ import Tag from "@/components/common/tag/Tag";
 import Toggle from "@/components/common/toggle/Toggle";
 import Header from "@/layouts/Header";
 import styles from "./UiPreview.module.scss";
+
+// 단지 카드 확인용 샘플 (운영 DB에 단지가 없을 때)
+const SAMPLE_APARTMENTS: ApartmentSummary[] = [
+  { id: 1, name: "단지톡 래미안 퍼스티지", region: "서울 서초구", location: "서울특별시 서초구 반포동 20-43", totalUnit: 2444, buildingCount: 28, thumbnailFileUrl: null, isBookmarked: true },
+  { id: 2, name: "예시 아파트", region: "경기 성남시", location: "경기도 성남시 분당구 정자동 1", totalUnit: 980, buildingCount: 12, thumbnailFileUrl: null, isBookmarked: false },
+];
 
 type TabValue = "info" | "community" | "facility" | "notice";
 type SortValue = "latest" | "popular" | "comment";
@@ -112,6 +122,16 @@ const UiPreview = () => {
             <Checkbox checked={saveId} onChange={setSaveId}>아이디 저장</Checkbox>
             <Toggle checked={alarm} onChange={setAlarm} aria-label="알림 받기" />
           </div>
+        </section>
+
+        <section className={styles["ui-preview__section"]}>
+          <h2 className={styles["ui-preview__title"]}>ApartCard</h2>
+          <ApartCardGrid>
+            {SAMPLE_APARTMENTS.map((apartment) => (
+              <ApartCard key={apartment.id} apartment={apartment} bookmarkable />
+            ))}
+            <ApartCardSkeleton />
+          </ApartCardGrid>
         </section>
 
         <section className={styles["ui-preview__section"]}>

@@ -1,0 +1,33 @@
+@use "@/styles/typography" as t;
+
+.ranked-keywords {
+  display: grid;
+  grid-template-rows: repeat(5, auto);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  column-gap: var(--space-16);
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+    width: 100%;
+    padding: var(--space-8) 0;
+    text-align: left;
+  }
+
+  &__rank {
+    @include t.typo("body-02-sb");
+    flex-shrink: 0;
+    width: var(--icon-16);
+    color: var(--color-primary-600);
+  }
+
+  &__text {
+    @include t.typo("body-02-rg");
+    overflow: hidden;
+    color: var(--color-text-main);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}

@@ -1,0 +1,19 @@
+@use "@/styles/typography" as t;
+
+.search-result {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding-bottom: var(--space-24);
+
+  &__count {
+    @include t.typo("body-02-rg");
+    color: var(--color-text-sub02);
+
+    strong {
+      @include t.typo("body-02-sb");
+      color: var(--color-blue);
+    }
+  }
+}

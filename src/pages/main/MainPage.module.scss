@@ -1,0 +1,33 @@
+@use "@/styles/typography" as t;
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  padding-bottom: var(--space-24);
+
+  &__logo {
+    @include t.typo("headline-06");
+    color: var(--color-primary-600);
+  }
+
+  &__login {
+    @include t.typo("button-02-sb");
+    color: var(--color-text-sub01);
+  }
+
+  &__menu-button {
+    display: flex;
+    color: var(--color-text-main);
+
+    svg {
+      width: var(--icon-24);
+      height: var(--icon-24);
+    }
+  }
+
+  &__greeting {
+    @include t.typo("headline-04");
+    color: var(--color-text-main);
+  }
+}

@@ -1,0 +1,12 @@
+.keyword-tags {
+  display: flex;
+  gap: var(--space-8);
+  margin: 0 calc(var(--page-padding-x) * -1);
+  padding: var(--space-2) var(--page-padding-x);
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

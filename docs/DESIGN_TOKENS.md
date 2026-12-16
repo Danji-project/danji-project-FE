@@ -325,6 +325,7 @@ Figma MCP 호출 한도(Starter 플랜)에 걸려 아래는 확인하지 못했�
 > 현재 `_tokens.scss`에 **가정값**으로 들어가 있는 것 (Figma 확인 후 교체):
 > `--radius-4/8/12/16/20/full`(버튼·인풋 8, 팝업 16, 바텀시트 상단 20, 태그·뱃지 full), `--color-dim: rgba(0,0,0,0.5)`,
 > 버튼 상태(primary-500 → hover primary-600, 비활성 stroke 배경 + disabled01 글자), 인풋 상태(기본 stroke, 포커스 primary-500, 에러 warning, 비활성 bg-back).
+> 메인·검색(4단계): `--color-image-overlay: rgba(17,17,17,0.45)`(사진 위 위치 칩·즐겨찾기 버튼), `--color-glass-bg: rgba(255,255,255,0.6)`(카테고리 카드), `--apart-card-image-height: 140px`, `--category-card-height: 88px`. 단지 카드 167×242는 Figma 값.
 
 - [ ] **모서리 반경**: 버튼, 인풋, 카드(정보 카드·단지 카드), 팝업, 바텀시트 상단, 태그, 썸네일
 - [ ] 인풋 상태별 테두리/배경 (기본·포커스·에러·비활성)
