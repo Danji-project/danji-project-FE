@@ -1,9 +1,23 @@
 // API 엔드포인트 (apiClient의 baseURL "/api" 뒤에 붙는 경로)
-// 백엔드(danji-project-BE) 컨트롤러의 @RequestMapping 기준.
-// 세부 엔드포인트는 기능을 연동할 때 new-api-hook 스킬로 추가한다.
+// 백엔드(danji-project-BE) 컨트롤러 기준. 기능을 연동할 때 new-api-hook 스킬로 추가한다.
 export const API_ENDPOINTS = {
-  MEMBER: "/member",
-  MAIL: "/mail",
+  // Security 필터가 처리 (컨트롤러 없음)
+  AUTH: {
+    LOGIN: "/login",
+    LOGOUT: "/logout",
+    OAUTH_EXCHANGE: "/oauth/exchange",
+  },
+  MEMBER: {
+    BASE: "/member",
+    SIGN_UP: "/member/signup",
+    CHECK_EMAIL: "/member/check-email-duplication",
+    FIND_ID: "/member/find-id",
+    RESET_PASSWORD: "/member/reset-password",
+  },
+  MAIL: {
+    SEND_CODE: "/mail/certification-code/send",
+    VERIFY_CODE: "/mail/certification-code/verify",
+  },
   APARTMENT: "/apartment",
   SEARCH: "/search",
   BOOKMARKS: "/bookmarks",

@@ -6,8 +6,12 @@
 
 - 주요 기능: 회원가입/로그인/계정 찾기, 아파트 검색 및 상세 정보, 내 단지 등록, 단지 커뮤니티(피드·댓글·좋아요·북마크), 1:1/단체 채팅, 마이페이지/설정
 - 화면 형태: 데스크톱에서는 모바일 기기 프레임(`PreviewDevice`, 390×698) 안에 앱을 띄우고 옆에 서비스 소개(`ServiceIntro`)를 보여줌. 920px 미만이면 모바일 레이아웃.
-- 백엔드: `https://danjitalk.duckdns.org` (REST `/api/*`, WebSocket STOMP `/api/ws/chat`)
+- 백엔드: `https://danjitalk.p-e.kr` (REST `/api/*`, WebSocket STOMP `/api/ws/chat`). API 명세는 Swagger `https://danjitalk.p-e.kr/swagger-ui/index.html` (JSON: `/v3/api-docs`)에서 확인한다. 예전 주소 `danjitalk.duckdns.org`는 더 이상 쓰지 않음
 - 배포: Vercel (`vercel.json`에서 `/api/*`를 백엔드로 rewrite, 나머지는 SPA fallback)
+- 환경 변수: `.env.example` 참고 (`cp .env.example .env`). `VITE_` 접두사를 쓰지 않는다.
+  - `API_URL`(백엔드 주소, 기본 `https://danjitalk.p-e.kr`): 개발 서버 `/api` 프록시 대상 + 소셜 로그인(`/oauth2/authorization/*`) 이동 주소
+  - 클라이언트에 노출할 값은 `vite.config.ts`의 `define`에 하나씩 명시하고 `src/types/env.d.ts`에 타입을 추가한다 (그 외 환경 변수는 번들에 들어가지 않음)
+  - 로컬은 `.env`, 배포는 Vercel 환경 변수에 같은 이름으로 설정
 
 ## 2. 기술 스택
 
@@ -93,7 +97,7 @@ public/
 | 시점 | 대상 | 스크립트 | 동작 |
 | --- | --- | --- | --- |
 | UserPromptSubmit | 모든 요청 | `branch-context.mjs` | 현재 브랜치·변경 파일 수를 컨텍스트에 넣음. 요청이 현재 브랜치와 다른 기능이면 새 브랜치부터 만들게 함 |
-| PreToolUse | Edit, Write | `protect-files.mjs` | `.env`, `.env.*`, `yarn.lock`, `package-lock.json` 수정을 차단 |
+| PreToolUse | Edit, Write | `protect-files.mjs` | `.env`, `.env.*`(템플릿 `.env.example` 제외), `yarn.lock`, `package-lock.json` 수정을 차단 |
 | PreToolUse | Edit, Write, Bash, PowerShell | `require-feature-branch.mjs` | `main`·`master`·`develop`(detached HEAD 포함)에서 프로젝트 파일 수정과 `git commit`/`merge`/`push`를 차단. 보호 브랜치로 직접 push 차단. 새 브랜치 이름이 `<이슈번호>-<type>-<작성자>-<작업명>`이 아니면 차단. `.claude/`, `CLAUDE.md`, `.mcp.json`은 예외 |
 | PostToolUse | Edit, Write | `lint-changed-file.mjs` | 수정한 `.ts`/`.tsx` 파일에 ESLint 실행, 오류가 있으면 Claude에게 돌려줘 바로 수정 |
 

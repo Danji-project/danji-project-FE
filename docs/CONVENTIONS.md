@@ -49,7 +49,8 @@
 
 - 브랜치: `<이슈번호>-<type>-<작성자>-<작업명>` (예: `60-feat-hana-mypageAddApart`), `develop`에서 작업 후 PR로 `main` 병합
 - 커밋 메시지: `<type>: <한글 설명>` (type: feat, fix, refactor, style, chore, docs)
-- `.env`는 커밋하지 않음 (`VITE_` 접두사 환경 변수만 클라이언트에서 접근 가능)
+- `.env`는 커밋하지 않음. 변수 목록은 `.env.example`에 (비밀값 없이) 적는다
+- 환경 변수에 `VITE_` 접두사를 쓰지 않는다. 클라이언트에 필요한 값만 `vite.config.ts`의 `define`으로 하나씩 주입 (`import.meta.env.API_URL`)
 
 ## 주석 / 언어
 

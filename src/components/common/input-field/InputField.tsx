@@ -9,6 +9,8 @@ interface InputFieldProps extends Omit<ComponentPropsWithRef<"input">, "size"> {
   helperText?: string;
   /** 있으면 에러 상태(빨간 테두리 + 문구) */
   errorText?: string;
+  /** 문구 없이 에러 테두리만 (예: 로그인 실패 시 아이디 칸) */
+  invalid?: boolean;
   /** 있으면 성공 상태(초록 문구) — 예: 사용 가능한 이메일 */
   successText?: string;
   /** 입력칸 오른쪽에 붙는 요소 (중복확인 버튼, 타이머 등) */
@@ -21,6 +23,7 @@ const InputField = ({
   label,
   helperText,
   errorText,
+  invalid = false,
   successText,
   rightSlot,
   type = "text",
@@ -35,7 +38,8 @@ const InputField = ({
   const [showPassword, setShowPassword] = useState(false);
 
   const isPassword = type === "password";
-  const message = errorText ?? successText ?? helperText;
+  const message = errorText || successText || helperText;
+  const hasError = invalid || Boolean(errorText);
 
   return (
     <div className={cx(styles["input-field"], className)}>
@@ -48,7 +52,7 @@ const InputField = ({
         <div
           className={cx(
             styles["input-field__box"],
-            errorText && styles["input-field__box--error"],
+            hasError && styles["input-field__box--error"],
             disabled && styles["input-field__box--disabled"]
           )}
         >
@@ -57,7 +61,7 @@ const InputField = ({
             type={isPassword && showPassword ? "text" : type}
             className={styles["input-field__input"]}
             disabled={disabled}
-            aria-invalid={Boolean(errorText)}
+            aria-invalid={hasError}
             aria-describedby={message ? messageId : undefined}
             {...rest}
           />

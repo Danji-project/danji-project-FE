@@ -17,7 +17,9 @@ FEED: {
 },
 ```
 
-백엔드 도메인(`danjitalk.duckdns.org`)을 코드에 쓰지 않는다.
+백엔드 도메인(`danjitalk.p-e.kr`)을 코드에 쓰지 않는다.
+
+요청·응답 형식은 Swagger에서 확인한다: `https://danjitalk.p-e.kr/swagger-ui/index.html` (JSON은 `/v3/api-docs`). 추측으로 필드명을 쓰지 않는다.
 
 ## 2. 응답 타입 정의
 
@@ -50,7 +52,9 @@ export const useFeedDetail = (feedId: number) =>
 
 - queryKey는 `[도메인, ...식별자]` 배열
 - 인증은 쿠키 기반이라 헤더에 토큰을 넣지 않는다 (`apiClient`가 `withCredentials` 처리, 401이면 `/login`으로 이동)
-- 오류 시 사용자 안내가 필요하면 `useModalTextStore`의 `setModalTitle`/`setModalText` 사용
+- 훅은 요청만 담당한다. 화면 이동·문구 같은 성공/실패 처리는 컴포넌트에서 `mutate(vars, { onSuccess, onError })`로
+- 오류 문구·상태 코드는 `src/utils/apiError.ts`의 `getErrorMessage(error)`, `getErrorStatus(error)`로 꺼내고, 입력칸 아래 `errorText` 또는 `Popup`으로 보여준다
+- 백엔드 응답 형식은 `{ code, message?, data }` → `apiClient.get<ApiResponse<T>>(...)` 후 `res.data.data`
 
 ## 4. 확인
 

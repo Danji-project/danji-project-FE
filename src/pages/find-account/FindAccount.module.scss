@@ -1,0 +1,37 @@
+@use "@/styles/typography" as t;
+
+// FindIdForm, FindPasswordForm 공용
+.find-account {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-20);
+  padding: var(--space-24) var(--page-padding-x);
+
+  &__desc {
+    @include t.typo("body-02-rg");
+    color: var(--color-text-sub01);
+  }
+
+  &__result {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-8);
+    padding: var(--space-24) var(--space-16);
+    border-radius: var(--radius-12);
+    background-color: var(--color-bg-back);
+    text-align: center;
+  }
+
+  &__result-label {
+    @include t.typo("body-02-rg");
+    color: var(--color-text-sub02);
+  }
+
+  &__result-value {
+    @include t.typo("title-03-sb");
+    color: var(--color-text-main);
+    word-break: break-all;
+  }
+}
