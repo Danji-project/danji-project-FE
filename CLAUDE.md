@@ -6,7 +6,7 @@
 
 - 주요 기능: 회원가입/로그인/계정 찾기, 아파트 검색 및 상세 정보, 내 단지 등록, 단지 커뮤니티(피드·댓글·좋아요·북마크), 1:1/단체 채팅, 마이페이지/설정
 - 화면 형태: 데스크톱에서는 모바일 기기 프레임(`PreviewDevice`, 390×698) 안에 앱을 띄우고 옆에 서비스 소개(`ServiceIntro`)를 보여줌. 920px 미만이면 모바일 레이아웃.
-- 백엔드: `https://danjitalk.p-e.kr` (REST `/api/*`, WebSocket STOMP `/api/ws/chat`). API 명세는 Swagger `https://danjitalk.p-e.kr/swagger-ui/index.html` (JSON: `/v3/api-docs`)에서 확인한다. 예전 주소 `danjitalk.duckdns.org`는 더 이상 쓰지 않음
+- 백엔드: `https://danjitalk.p-e.kr` (REST `/api/*`, WebSocket STOMP `/api/ws/chat`). 채팅 WebSocket은 Vercel rewrite를 거치지 않고 `API_URL`로 직접 연결한다(`src/api/chatSocket.ts`). `/topic/chat/{id}` 구독 취소는 서버에서 **채팅방 나가기**로 처리되므로 화면을 떠날 때 구독을 풀지 않는다. API 명세는 Swagger `https://danjitalk.p-e.kr/swagger-ui/index.html` (JSON: `/v3/api-docs`)에서 확인한다. 예전 주소 `danjitalk.duckdns.org`는 더 이상 쓰지 않음
 - 배포: Vercel (`vercel.json`에서 `/api/*`를 백엔드로 rewrite, 나머지는 SPA fallback)
 - 환경 변수: `.env.example` 참고 (`cp .env.example .env`). `VITE_` 접두사를 쓰지 않는다.
   - `API_URL`(백엔드 주소, 기본 `https://danjitalk.p-e.kr`): 개발 서버 `/api` 프록시 대상 + 소셜 로그인(`/oauth2/authorization/*`) 이동 주소
@@ -44,8 +44,9 @@ yarn preview    # 빌드 결과 미리보기
 ```
 src/
 ├── main.tsx              # 엔트리. QueryClientProvider, axios 기본 설정(api/client) 로드
-├── App.tsx               # WebSocketProvider + Router + 전역 에러 화면
+├── App.tsx               # Router + 전역 에러 화면
 ├── api/
+│   ├── chatSocket.ts     # 채팅 STOMP 연결(앱 전체 하나): 토큰 발급·재연결·방 구독
 │   ├── client.ts         # axios 인스턴스(baseURL "/api", withCredentials, 401 시 /login 이동)와 apiService
 │   ├── endpoints.ts      # API_ENDPOINTS 상수
 │   └── types.ts          # 공통 응답 타입, HttpStatus
@@ -58,7 +59,7 @@ src/
 │   ├── common/<name>/    # 여러 페이지에서 재사용하는 공통 컴포넌트·스켈레톤
 │   └── <domain>/         # 도메인별 컴포넌트 (chat-component, community, apart-detail, landing 등)
 ├── layouts/              # Header 등 레이아웃
-├── hooks/                # TanStack Query 기반 API 훅(useXxx.ts), WebSocketContext
+├── hooks/                # TanStack Query 기반 API 훅(useXxx.ts), useChatRoomSocket
 ├── stores/               # zustand 스토어 (useXxxStore.ts)
 ├── utils/                # 순수 함수 (날짜, 검증, 포맷 등)
 ├── types/                # 전역 타입 선언 (*.d.ts)

@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { chatSocket } from "@/api/chatSocket";
 import { apiClient } from "@/api/client";
 import { API_ENDPOINTS } from "@/api/endpoints";
 import { useAuthStore } from "@/stores/useAuthStore";
@@ -13,6 +14,7 @@ export const useLogout = () => {
       await apiClient.post(API_ENDPOINTS.AUTH.LOGOUT);
     },
     onSettled: () => {
+      chatSocket.disconnect();
       setLoggedIn(false);
       queryClient.clear();
     },

@@ -21,3 +21,23 @@ export const formatDateTime = (value: string): string => {
   const date = dayjs(value);
   return date.isValid() ? date.format("YYYY.MM.DD HH:mm") : "";
 };
+
+// 채팅 메시지 시각: 오전 9:05 / 오후 3:20
+export const formatChatTime = (value: string): string => {
+  const date = dayjs(value);
+  if (!date.isValid()) return "";
+  return `${date.hour() < 12 ? "오전" : "오후"} ${date.format("h:mm")}`;
+};
+
+// 채팅 날짜 구분선: 2026년 12월 16일
+export const formatChatDate = (value: string): string => {
+  const date = dayjs(value);
+  return date.isValid() ? date.format("YYYY년 M월 D일") : "";
+};
+
+// 채팅 목록 시각: 오늘이면 시각, 아니면 상대 표기
+export const formatChatListTime = (value: string, now = dayjs()): string => {
+  const date = dayjs(value);
+  if (!date.isValid()) return "";
+  return date.isSame(now, "day") ? formatChatTime(value) : formatRelativeTime(value, now);
+};

@@ -1,0 +1,73 @@
+@use "@/styles/typography" as t;
+
+.chat-home {
+  &__filters {
+    display: flex;
+    gap: var(--space-8);
+    padding: var(--space-12) var(--page-padding-x);
+  }
+
+  &__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding-bottom: var(--space-24);
+  }
+
+  &__status {
+    @include t.typo("body-03-rg");
+    padding: var(--space-20);
+    color: var(--color-text-disabled01);
+    text-align: center;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+    padding: var(--space-12) var(--page-padding-x);
+  }
+
+  &__item-text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-width: 0;
+
+    strong {
+      @include t.typo("body-01-sb");
+      color: var(--color-text-main);
+    }
+
+    p {
+      @include t.typo("body-03-rg");
+      overflow: hidden;
+      color: var(--color-text-sub02);
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+  }
+
+  &__time {
+    @include t.typo("body-04-rg");
+    flex-shrink: 0;
+    align-self: flex-start;
+    color: var(--color-text-disabled01);
+  }
+
+  &__request {
+    border-bottom: 1px solid var(--color-stroke);
+  }
+
+  &__request-actions {
+    display: flex;
+    gap: var(--space-8);
+    padding: 0 var(--page-padding-x) var(--space-12) calc(var(--page-padding-x) + var(--avatar-40) + var(--space-12));
+  }
+}

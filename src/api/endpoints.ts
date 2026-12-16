@@ -43,8 +43,17 @@ export const API_ENDPOINTS = {
       `/community/feeds/${feedId}/comments/${commentId}`,
   },
   CHAT: {
-    BASE: "/chat",
+    DIRECT_ROOMS: "/chat/direct",
+    GROUP_ROOMS: "/chat/group",
+    ROOM: (roomId: number) => `/chat/room/${roomId}`,
     REQUEST: "/chat/request",
+    REQUESTS_SENT: "/chat/request/sent",
+    REQUESTS_RECEIVED: "/chat/request/received",
+    REQUEST_APPROVE: (requestId: number) => `/chat/request/${requestId}/approve`,
+    REQUEST_REJECT: (requestId: number) => `/chat/request/${requestId}/reject`,
+    /** DELETE: 보낸 요청 취소 */
+    REQUEST_CANCEL: (requestId: number) => `/chat/request/${requestId}`,
+    /** POST: WebSocket 연결용 임시 토큰 (3분) */
     WS_TOKEN: "/ws/token",
   },
 } as const;

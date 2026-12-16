@@ -3,6 +3,8 @@ import ApartDetailLayout from "@/pages/apart-detail/ApartDetailLayout";
 import ApartInfoTab from "@/pages/apart-detail/ApartInfoTab";
 import CommunityTab from "@/pages/apart-detail/CommunityTab";
 import PreparingTab from "@/pages/apart-detail/PreparingTab";
+import ChatHome from "@/pages/chat-home/ChatHome";
+import ChatRoom from "@/pages/chat-room/ChatRoom";
 import FeedDetail from "@/pages/feed-detail/FeedDetail";
 import FeedWrite from "@/pages/feed-write/FeedWrite";
 import FindAccount from "@/pages/find-account/FindAccount";
@@ -49,6 +51,8 @@ const AppRoutes = () => {
         path="/apart-info/:apartmentId/write/:feedId"
         element={<ProtectedRoute element={<FeedWrite />} />}
       />
+      <Route path="/chatting" element={<ProtectedRoute element={<ChatHome />} />} />
+      <Route path="/chatting/room/:roomId" element={<ProtectedRoute element={<ChatRoom />} />} />
 
       {/* 비로그인 전용 */}
       <Route element={<AuthRoutes />}>
