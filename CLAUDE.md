@@ -8,6 +8,7 @@
 - 화면 형태: 데스크톱에서는 모바일 기기 프레임(`PreviewDevice`, 390×698) 안에 앱을 띄우고 옆에 서비스 소개(`ServiceIntro`)를 보여줌. 920px 미만이면 모바일 레이아웃.
 - 백엔드: `https://danjitalk.duckdns.org` (REST `/api/*`, WebSocket STOMP `/api/ws/chat`)
 - 배포: Vercel (`vercel.json`에서 `/api/*`를 백엔드로 rewrite, 나머지는 SPA fallback)
+- 환경 변수: `VITE_API_URL`(백엔드 주소). 소셜 로그인(`/oauth2/authorization/*`)처럼 `/api` 프록시를 거칠 수 없는 브라우저 이동에만 쓴다. 없으면 소셜 로그인 버튼을 숨긴다. 로컬은 `.env`, 배포는 Vercel 환경 변수에 설정
 
 ## 2. 기술 스택
 

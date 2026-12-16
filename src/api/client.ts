@@ -3,6 +3,7 @@ import axios, {
   type AxiosInstance,
   type AxiosRequestConfig,
 } from "axios";
+import { useAuthStore } from "@/stores/useAuthStore";
 import { type ApiErrorResponse, type ApiResponse, HttpStatus } from "./types";
 
 // 쿠키 기반 인증: 모든 axios 요청에 쿠키를 실어 보낸다
@@ -31,7 +32,7 @@ export const createApiClient = (
           status === HttpStatus.UNAUTHORIZED &&
           window.location.pathname !== "/login"
         ) {
-          localStorage.removeItem("isLoggedIn");
+          useAuthStore.getState().setLoggedIn(false);
           window.location.href = "/login";
         }
 

@@ -1,0 +1,10 @@
+/// <reference types="vite/client" />
+
+interface ImportMetaEnv {
+  /** 백엔드 주소. 소셜 로그인처럼 /api 프록시를 거칠 수 없는 브라우저 이동에만 사용 */
+  readonly VITE_API_URL?: string;
+}
+
+interface ImportMeta {
+  readonly env: ImportMetaEnv;
+}

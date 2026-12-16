@@ -1,0 +1,33 @@
+@use "@/styles/typography" as t;
+
+.register-account {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-40);
+
+  &__intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    padding-top: var(--space-20);
+  }
+
+  &__title {
+    @include t.typo("headline-03");
+    color: var(--color-text-main);
+  }
+
+  &__desc {
+    @include t.typo("body-01-rg");
+    color: var(--color-text-sub02);
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-32);
+    padding-bottom: var(--space-20);
+  }
+}

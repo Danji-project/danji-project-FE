@@ -1,18 +1,18 @@
 // API 공통 타입
 
-// API 응답 기본 포맷
+// 백엔드 응답 형식 (danji-project-BE common/response/ApiResponse)
+// 성공: { code, message?, data }, 실패: { code, message }
 export interface ApiResponse<T> {
-  data: T;
+  code: number;
   message?: string;
-  status: number;
-  success: boolean;
+  data: T;
 }
 
-// API 에러 응답
+// API 에러 응답 (client.ts 인터셉터에서 message·status를 채움)
 export interface ApiErrorResponse {
+  code?: number;
   message: string;
   status: number;
-  errors?: Record<string, string[]>;
 }
 
 // HTTP 상태 코드
@@ -29,3 +29,6 @@ export const HttpStatus = {
 } as const;
 
 export type HttpStatus = (typeof HttpStatus)[keyof typeof HttpStatus];
+
+// 인증 메일 용도 (MailType)
+export type MailType = "SIGN_UP" | "FIND_PASSWORD";
