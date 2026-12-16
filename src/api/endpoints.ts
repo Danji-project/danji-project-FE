@@ -36,6 +36,7 @@ export const API_ENDPOINTS = {
     APARTMENTS: "/bookmarks/apartments",
     APARTMENT: (apartmentId: number) => `/bookmarks/apartments/${apartmentId}`,
     FEED: (feedId: number) => `/bookmarks/feeds/${feedId}`,
+    FEEDS: "/bookmarks/feeds",
   },
   COMMUNITY: {
     FEEDS: "/community/feeds",

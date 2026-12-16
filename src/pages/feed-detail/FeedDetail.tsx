@@ -27,6 +27,7 @@ import PageLayout from "@/layouts/PageLayout";
 import { getErrorMessage, getErrorStatus } from "@/utils/apiError";
 import { cx } from "@/utils/cx";
 import { formatDateTime } from "@/utils/date";
+import { communityPath, feedEditPath } from "@/utils/feedPath";
 import CommentInput from "./CommentInput";
 import CommentItem from "./CommentItem";
 import styles from "./FeedDetail.module.scss";
@@ -64,7 +65,12 @@ const FeedDetail = () => {
     }
   }, [feedId, increase]);
 
-  const backToList = () => navigate(`/apart-info/${apartmentId}/community`, { replace: true });
+  // 단지를 모르는 주소(/feeds/:id)로 들어왔으면 이전 화면으로
+  const backToList = () => {
+    const list = communityPath(apartmentId);
+    if (list) navigate(list, { replace: true });
+    else navigate(-1);
+  };
 
   const header = (
     <Header
@@ -236,7 +242,7 @@ const FeedDetail = () => {
               <li>
                 <button
                   type="button"
-                  onClick={() => navigate(`/apart-info/${apartmentId}/write/${feedId}`)}
+                  onClick={() => navigate(feedEditPath(feedId, apartmentId))}
                 >
                   수정하기
                 </button>

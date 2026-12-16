@@ -206,6 +206,7 @@ const useOptimisticFeedToggle = (
     onSettled: (_data, _error, { feedId }) => {
       queryClient.invalidateQueries({ queryKey: feedKeys.detail(feedId) });
       queryClient.invalidateQueries({ queryKey: [...feedKeys.all, "list"] });
+      queryClient.invalidateQueries({ queryKey: ["bookmarks"] });
     },
   });
 };
