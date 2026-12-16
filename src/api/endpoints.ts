@@ -1,90 +1,68 @@
-// API 엔드포인트 정의
+// API 엔드포인트 (apiClient의 baseURL "/api" 뒤에 붙는 경로)
+// 백엔드(danji-project-BE) 컨트롤러 기준. 기능을 연동할 때 new-api-hook 스킬로 추가한다.
 export const API_ENDPOINTS = {
-  // 인증 관련 엔드포인트
+  // Security 필터가 처리 (컨트롤러 없음)
   AUTH: {
     LOGIN: "/login",
     LOGOUT: "/logout",
-    REGISTER: "/users",
-    VERIFY_EMAIL: "/users/verify-email",
-    KAKAO_LOGIN: "/users",
-    CERTIFICATION: "/mail/certification-code/send",
+    OAUTH_EXCHANGE: "/oauth/exchange",
   },
-
-  FIND: {
-    EMAIL: "/member/find-id",
-    RESET_PW: "/member/reset-password",
+  MEMBER: {
+    BASE: "/member",
+    SIGN_UP: "/member/signup",
+    CHECK_EMAIL: "/member/check-email-duplication",
+    FIND_ID: "/member/find-id",
+    RESET_PASSWORD: "/member/reset-password",
   },
-
-  // 사용자 관련 엔드포인트
-  USER: {
-    PROFILE: "/users/profile",
-    UPDATE_PROFILE: "/users/profile",
-    DELETE_ACCOUNT: "/users",
-    UPLOAD_PROFILE_IMAGE: "/member",
-    MEMBER: "/member",
-    UPDATE_MEMBER: "/member",
-    ADD_APART: "/member-apartments",
-    GETAPARTMENT: "/apartment",
-    GETCOMMUNITYFEED: "/community/feeds",
+  MEMBER_APARTMENTS: {
+    BASE: "/member-apartments",
+    DETAIL: (memberApartmentId: number) => `/member-apartments/${memberApartmentId}`,
   },
-
-  // 파일 업로드 관련 엔드포인트
-  UPLOAD: {
-    IMAGE: "/upload/image",
-    FILE: "/upload/file",
-    PROFILE_IMAGE: "/upload/profile-image",
+  MAIL: {
+    SEND_CODE: "/mail/certification-code/send",
+    VERIFY_CODE: "/mail/certification-code/verify",
   },
-
-  // 게시판 관련 엔드포인트
-  BOARD: {
-    LIST: "/boards",
-    DETAIL: (id: string) => `/boards/${id}`,
-    CREATE: "/boards",
-    UPDATE: (id: string) => `/boards/${id}`,
-    DELETE: (id: string) => `/boards/${id}`,
+  APARTMENT: {
+    BASE: "/apartment",
+    DETAIL: (apartmentId: number) => `/apartment/${apartmentId}`,
+    FACILITIES: (apartmentId: number) => `/apartment/${apartmentId}/facilities`,
   },
-
-  // 댓글 관련 엔드포인트
-  COMMENT: {
-    LIST: (boardId: string) => `/boards/${boardId}/comments`,
-    CREATE: (boardId: string) => `/boards/${boardId}/comments`,
-    UPDATE: (boardId: string, commentId: string) =>
-      `/boards/${boardId}/comments/${commentId}`,
-    DELETE: (boardId: string, commentId: string) =>
-      `/boards/${boardId}/comments/${commentId}`,
+  FACILITIES: {
+    DETAIL: (facilityId: number) => `/facilities/${facilityId}`,
   },
-
-  // 반응(좋아요, 북마크 등) 관련 엔드포인트
-  REACTION: {
-    LIKE: (boardId: string) => `/boards/${boardId}/like`,
-    BOOKMARK: (boardId: string) => `/boards/${boardId}/bookmark`,
-  },
-
-  // 검색 관련 엔드포인트
   SEARCH: {
-    DANJI: "/search",
+    APARTMENTS: "/search",
     POPULAR_KEYWORDS: "/search/popular-keywords",
     RECENT_KEYWORDS: "/search/recent-keywords",
-    ADD_RECENT_KEYWORD: "/search/recent-keywords",
-    RECENT_APARTMENT: "/search/recent-apartment",
+    RECENT_APARTMENTS: "/search/recent-apartment",
   },
-
-  // 채팅 관련 엔드포인트
+  BOOKMARKS: {
+    APARTMENTS: "/bookmarks/apartments",
+    APARTMENT: (apartmentId: number) => `/bookmarks/apartments/${apartmentId}`,
+    FEED: (feedId: number) => `/bookmarks/feeds/${feedId}`,
+    FEEDS: "/bookmarks/feeds",
+  },
+  COMMUNITY: {
+    FEEDS: "/community/feeds",
+    FEED: (feedId: number) => `/community/feeds/${feedId}`,
+    FEED_VIEW: (feedId: number) => `/community/feeds/${feedId}/view`,
+    REACTIONS: (feedId: number) => `/community/${feedId}/reactions`,
+    COMMENTS: (feedId: number) => `/community/feeds/${feedId}/comments`,
+    COMMENT: (feedId: number, commentId: number) =>
+      `/community/feeds/${feedId}/comments/${commentId}`,
+  },
   CHAT: {
-    REQUEST: "/chat/request",
-    APPROVE_REQUEST: "/chat/request",
-    REJECT_REQUEST: "/chat/request",
-    CANCEL_REQUEST: "/chat/request",
-    RECEIVED_REQUESTS: "/chat/request/received",
-    SENT_REQUESTS: "/chat/request/sent",
     DIRECT_ROOMS: "/chat/direct",
     GROUP_ROOMS: "/chat/group",
-    CREATE_GROUP_ROOM: "/chat/group",
-    JOIN_GROUP_ROOM: (roomId: string) => `/chat/group/${roomId}/join`,
-    LEAVE_GROUP_ROOM: (roomId: string) => `/chat/group/${roomId}/leave`,
-    ROOM_DETAIL: "/chat/room",
-    ROOM_MESSAGES: (roomId: string) => `/chat/room/${roomId}/messages`,
-    SEARCH_USERS: "/users/search",
+    ROOM: (roomId: number) => `/chat/room/${roomId}`,
+    REQUEST: "/chat/request",
+    REQUESTS_SENT: "/chat/request/sent",
+    REQUESTS_RECEIVED: "/chat/request/received",
+    REQUEST_APPROVE: (requestId: number) => `/chat/request/${requestId}/approve`,
+    REQUEST_REJECT: (requestId: number) => `/chat/request/${requestId}/reject`,
+    /** DELETE: 보낸 요청 취소 */
+    REQUEST_CANCEL: (requestId: number) => `/chat/request/${requestId}`,
+    /** POST: WebSocket 연결용 임시 토큰 (3분) */
     WS_TOKEN: "/ws/token",
   },
-};
+} as const;

@@ -1,109 +1,48 @@
-// API 응답의 기본 포맷
-// API 관련 공통 타입
+// API 공통 타입
 
-// API 응답 기본 포맷
+// 백엔드 응답 형식 (danji-project-BE common/response/ApiResponse)
+// 성공: { code, message?, data }, 실패: { code, message }
 export interface ApiResponse<T> {
-  data: T;
+  code: number;
   message?: string;
-  status: number;
-  success: boolean;
+  data: T;
 }
 
-// 페이지네이션 관련 타입
-export interface PaginationParams {
-  page?: number;
-  limit?: number;
-}
-
-export interface PaginatedResponse<T> {
-  items: T[];
-  total: number;
-  page: number;
-  limit: number;
-  totalPages: number;
-}
-
-// API Error 응답 타입
+// API 에러 응답 (client.ts 인터셉터에서 message·status를 채움)
 export interface ApiErrorResponse {
+  code?: number;
   message: string;
   status: number;
-  errors?: Record<string, string[]>;
 }
 
 // HTTP 상태 코드
-export enum HttpStatus {
-  OK = 200,
-  CREATED = 201,
-  BAD_REQUEST = 400,
-  UNAUTHORIZED = 401,
-  FORBIDDEN = 403,
-  NOT_FOUND = 404,
-  CONFLICT = 409,
-  TOO_MANY_REQUESTS = 429,
-  INTERNAL_SERVER_ERROR = 500,
-}
+export const HttpStatus = {
+  OK: 200,
+  CREATED: 201,
+  BAD_REQUEST: 400,
+  UNAUTHORIZED: 401,
+  FORBIDDEN: 403,
+  NOT_FOUND: 404,
+  CONFLICT: 409,
+  TOO_MANY_REQUESTS: 429,
+  INTERNAL_SERVER_ERROR: 500,
+} as const;
 
-// 공통 API 에러 코드
-export enum ApiErrorCode {
-  VALIDATION_ERROR = "VALIDATION_ERROR",
-  AUTHENTICATION_ERROR = "AUTHENTICATION_ERROR",
-  AUTHORIZATION_ERROR = "AUTHORIZATION_ERROR",
-  RESOURCE_NOT_FOUND = "RESOURCE_NOT_FOUND",
-  DUPLICATE_RESOURCE = "DUPLICATE_RESOURCE",
-  SERVER_ERROR = "SERVER_ERROR",
-}
+export type HttpStatus = (typeof HttpStatus)[keyof typeof HttpStatus];
 
-export interface ApartmentItem {
-  id: number | null;
+// 인증 메일 용도 (MailType)
+export type MailType = "SIGN_UP" | "FIND_PASSWORD";
+
+// 단지 요약 (검색 결과·최근 본 단지 카드)
+// ApartmentSearchResponse / RecentViewedApartment
+export interface ApartmentSummary {
+  id: number;
   name: string;
   region: string;
   location: string;
-  totalUnit: number | null;
-  buildingCount: number | null;
+  totalUnit: number;
+  buildingCount: number;
   thumbnailFileUrl: string | null;
-  isBookmarked: boolean;
-  kaptCode: string;
-  roomId?: number | string; // 단체 채팅방 roomId
-}
-
-// 단지 관련 타입
-export interface Apartment {
-  id: number;
-  name: string;
-  region: string;
-  location: string;
-  thumbnailFileUrl?: string;
-  totalUnit?: number;
-  buildingCount?: number;
-  address: string;
-  latitude?: number;
-  longitude?: number;
-}
-
-// 아파트 상세 정보 타입 (BaseApartInfo)
-export interface BaseApartInfo extends Apartment {
-  apartDetailName: string;
-  houseSize: number;
-  totalCount: number;
-  moveAbleMonth: number;
-  isUseBookmark?: boolean;
-  bookmark?: boolean;
-  picture?: string[];
-}
-
-export interface ApartmentSearchResponse {
-  apartments: Apartment[];
-  total: number;
-}
-
-export interface RegisterApartmentRequest {
-  apartmentId: number;
-}
-
-export interface MemberApartment {
-  id: number;
-  memberId: number;
-  apartmentId: number;
-  apartment: Apartment;
-  createdAt: string;
+  /** 검색 결과에만 있음. 비로그인이면 false */
+  isBookmarked?: boolean;
 }

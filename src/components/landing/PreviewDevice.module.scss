@@ -1,0 +1,59 @@
+.device {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: var(--device-width);
+  height: var(--device-frame-height);
+  border-radius: var(--device-radius);
+  background-color: var(--color-bg-white);
+  box-shadow: var(--shadow-device);
+  overflow: hidden;
+
+  // 상태바와 홈 인디케이터 사이 영역. 팝업·바텀시트가 이 안에 포털된다
+  &__screen {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  // 페이지가 스크롤되는 영역. Header는 position: sticky로 위에 고정
+  &__scroll {
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  &__home-indicator {
+    flex-shrink: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    height: var(--home-indicator-height);
+    padding-bottom: var(--space-8);
+    background-color: var(--color-bg-white);
+
+    span {
+      width: 134px;
+      height: 5px;
+      border-radius: var(--radius-full);
+      background-color: var(--color-bg-black);
+    }
+  }
+
+  &--mobile {
+    width: 100%;
+    height: 100dvh;
+    border-radius: 0;
+    box-shadow: none;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}

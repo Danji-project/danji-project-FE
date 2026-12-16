@@ -1,0 +1,42 @@
+@use "@/styles/typography" as t;
+
+.ui-preview {
+  min-height: 100%;
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-32);
+    padding: var(--page-padding-top) var(--page-padding-x) 100px;
+  }
+
+  &__section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+  }
+
+  &__title {
+    @include t.typo("title-04-sb");
+    color: var(--color-text-sub02);
+  }
+
+  // 버튼(fullWidth)은 줄바꿈 없이 균등 분할된다 (Figma 3분할 108.67 × 40)
+  &__row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+  }
+
+  &__scroll-row {
+    display: flex;
+    gap: var(--space-8);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  &__text {
+    @include t.typo("body-02-rg");
+    color: var(--color-text-sub01);
+  }
+}

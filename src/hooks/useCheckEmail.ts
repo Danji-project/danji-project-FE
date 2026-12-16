@@ -1,35 +1,11 @@
 import { useMutation } from "@tanstack/react-query";
-import axios from "axios";
-import { useModalTextStore } from "../stores/useModalText";
-import { useCertifyInfo } from "../stores/useCertifyInfo";
+import { apiClient } from "@/api/client";
+import { API_ENDPOINTS } from "@/api/endpoints";
 
-export const useCheckEmail = () => {
-  const { setIsNest } = useCertifyInfo();
-  const { setModalText, setIsOnlyConfirmed } = useModalTextStore();
-
-  const checkEmailMutation = useMutation({
+// 이메일 중복 확인. 사용 가능하면 200, 이미 있으면 409
+export const useCheckEmail = () =>
+  useMutation({
     mutationFn: async (email: string) => {
-      const res = await axios.post(`/api/member/check-email-duplication`, {
-        email,
-      });
-      return res.data;
-    },
-    onSuccess: (data) => {
-      if (!data) {
-        setModalText("사용 가능한 이메일입니다.");
-      } else {
-        setModalText(data.message);
-      }
-      setIsOnlyConfirmed(false);
-      setIsNest(true);
-    },
-    onError: () => {
-      setModalText("중복된 이메일입니다.");
+      await apiClient.post(API_ENDPOINTS.MEMBER.CHECK_EMAIL, { email });
     },
   });
-
-  return {
-    checkEmailMutation,
-    checkEmailPending: checkEmailMutation.isPending,
-  };
-};

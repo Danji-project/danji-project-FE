@@ -1,57 +1,21 @@
 import { useMutation } from "@tanstack/react-query";
-import axios from "axios";
-import { useNavigate } from "react-router-dom";
-import { useUserInfoStore } from "../stores/userStore";
-import { useModalTextStore } from "../stores/useModalText";
-import { usePendingStore } from "../stores/usePendingStore";
-import type { Dispatch, SetStateAction } from "react";
+import { apiClient } from "@/api/client";
+import { API_ENDPOINTS } from "@/api/endpoints";
+import { useAuthStore } from "@/stores/useAuthStore";
 
-export const useLogin = (
-  loginId: string,
-  loginPassword: string,
-  setIdError: Dispatch<SetStateAction<string>>
-) => {
-  const navigate = useNavigate();
-  const { setIsLogin } = useUserInfoStore();
-  const { setModalTitle, setModalText } = useModalTextStore();
-  const { setLoginPending, setModalPending } = usePendingStore();
+export interface LoginRequest {
+  loginId: string;
+  password: string;
+}
 
-  const loginMutation = useMutation({
-    mutationFn: async () => {
-      const res = await axios.post(
-        "/api/login",
-        {
-          loginId,
-          password: loginPassword,
-        },
-        {
-          headers: {
-            "Content-Type": "application/json",
-          },
-          withCredentials: true, // 쿠키 자동 전송
-        }
-      );
-      // 로그인 로딩중인 여부 변수
-      const isLoginPending = loginMutation.isPending;
-      setLoginPending(isLoginPending);
+// 이메일 로그인. 성공 시 서버가 access·refresh 쿠키를 심고, 실패 시 400
+export const useLogin = () => {
+  const setLoggedIn = useAuthStore((s) => s.setLoggedIn);
 
-      return res.data;
+  return useMutation({
+    mutationFn: async (request: LoginRequest) => {
+      await apiClient.post(API_ENDPOINTS.AUTH.LOGIN, request);
     },
-    onSuccess: () => {
-      // 로그인 상태 플래그 저장하기
-      localStorage.setItem("isLoggedIn", "true");
-      // store에도 저장
-      setIsLogin(true);
-      // 홈으로 리다이렉트
-      navigate("/");
-    },
-    onError: () => {
-      setModalPending(true);
-      setModalTitle("오류 발생");
-      setModalText("아이디 혹은 비밀번호가 올바르지 않습니다.");
-      setIdError("아이디 혹은 비밀번호가 올바르지 않습니다.");
-    },
+    onSuccess: () => setLoggedIn(true),
   });
-
-  return { loginMutation, loginMutationPending: loginMutation.isPending };
 };

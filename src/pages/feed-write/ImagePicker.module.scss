@@ -1,0 +1,66 @@
+@use "@/styles/typography" as t;
+
+.image-picker {
+  display: flex;
+  gap: var(--space-8);
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  &__add,
+  &__item {
+    position: relative;
+    flex-shrink: 0;
+    width: var(--feed-thumb-size);
+    height: var(--feed-thumb-size);
+    border-radius: var(--radius-8);
+  }
+
+  &__add {
+    @include t.typo("body-04-rg");
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    border: 1px solid var(--color-stroke);
+    color: var(--color-text-sub02);
+
+    svg {
+      width: var(--icon-24);
+      height: var(--icon-24);
+    }
+
+    &:disabled {
+      color: var(--color-text-disabled02);
+    }
+  }
+
+  &__item {
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    button {
+      position: absolute;
+      top: var(--space-4);
+      right: var(--space-4);
+      display: flex;
+      border-radius: var(--radius-full);
+      background-color: var(--color-image-overlay);
+      color: var(--color-text-white);
+
+      svg {
+        width: var(--icon-16);
+        height: var(--icon-16);
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+.apart-card-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  width: 100%;
+  max-width: var(--apart-card-width);
+  height: var(--apart-card-height);
+  overflow: hidden;
+  border: 1px solid var(--color-stroke);
+  border-radius: var(--radius-12);
+
+  &__image,
+  &__line,
+  &__line--short {
+    background-color: var(--color-stroke);
+    animation: pulse 1.2s ease-in-out infinite;
+  }
+
+  &__image {
+    height: var(--apart-card-image-height);
+  }
+
+  &__line,
+  &__line--short {
+    height: var(--space-12);
+    margin: 0 var(--space-12);
+    border-radius: var(--radius-4);
+  }
+
+  &__line--short {
+    width: 50%;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}

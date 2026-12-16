@@ -1,59 +1,36 @@
-import { useEffect } from "react";
-import { usePendingStore } from "../../stores/usePendingStore";
-import { useCertifyInfo } from "../../stores/useCertifyInfo";
-
+import { useNavigate } from "react-router";
+import SocialLogin from "@/components/auth/SocialLogin";
+import Button from "@/components/common/button/Button";
+import Header from "@/layouts/Header";
+import PageLayout from "@/layouts/PageLayout";
 import styles from "./RegisterAccount.module.scss";
-import Header from "../../layouts/Header";
-import RegisterAccountBodies from "../../components/register-account/RegisterAccountBodies";
 
+// Figma: Join - 가입방법선택
 const RegisterAccount = () => {
-  const { setRegisterDimmed, registerDimmed } = usePendingStore();
-  const { resetCertifyInfo } = useCertifyInfo();
-
-  useEffect(() => {
-    setRegisterDimmed(true);
-
-    return () => {
-      setRegisterDimmed(false);
-      // 회원가입 페이지를 벗어날 때 인증 정보 초기화
-      resetCertifyInfo();
-    };
-  }, []);
+  const navigate = useNavigate();
 
   return (
-    <>
-      {registerDimmed ? (
-        <div className={styles["register__account"]}>
-          <button>
-            <img src="/icons/kakao.png" alt="kakao" />
-            <span>카카오로 회원가입</span>
-          </button>
-          <button>
-            <img src="/icons/google.png" alt="google" />
-            <span>구글로 회원가입</span>
-          </button>
-          <button>
-            <img src="/icons/naver.png" alt="naver" />
-            <span>네이버로 회원가입</span>
-          </button>
-          <div className={styles["register__account__line"]}>
-            <span>Or</span>
-          </div>
-          <button
-            onClick={() => {
-              setRegisterDimmed(false);
-            }}
-          >
-            이메일로 가입하기
-          </button>
+    <PageLayout header={<Header title="회원가입" />}>
+      <div className={styles["register-account"]}>
+        <div className={styles["register-account__intro"]}>
+          <h2 className={styles["register-account__title"]}>
+            단지톡에 오신 것을
+            <br />
+            환영해요!
+          </h2>
+          <p className={styles["register-account__desc"]}>
+            가입 방법을 선택해 주세요.
+          </p>
         </div>
-      ) : (
-        <>
-          <Header title="회원가입" hasBackButton />
-          <RegisterAccountBodies />
-        </>
-      )}
-    </>
+
+        <div className={styles["register-account__actions"]}>
+          <Button onClick={() => navigate("/register-account/email")}>
+            이메일로 가입하기
+          </Button>
+          <SocialLogin title="SNS 계정으로 시작하기" />
+        </div>
+      </div>
+    </PageLayout>
   );
 };
 

@@ -1,0 +1,6 @@
+# Cloudflare 정적 자산 응답 헤더 (빌드 시 dist/_headers로 복사됨)
+/*
+  Cache-Control: public, max-age=0, must-revalidate
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  X-XSS-Protection: 1; mode=block

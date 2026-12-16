@@ -1,74 +1,52 @@
-import { defineConfig } from "vite";
+import { fileURLToPath, URL } from "node:url";
+import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
 import svgr from "vite-plugin-svgr";
 
-export default defineConfig({
-  plugins: [react(), svgr()],
-  define: {
-    WS_URL: JSON.stringify(process.env.WS_URL),
-    global: "globalThis",
-  },
-  server: {
-    host: true,
-    port: 5173,
-    hmr: {
-      protocol: "ws",
-      host: "localhost",
-      port: 5173,
-      clientPort: 5173,
-      overlay: true,
+// 백엔드 주소. .env(로컬)·배포 빌드 환경 변수의 API_URL, 없으면 기본값
+const DEFAULT_API_URL = "https://danjitalk.p-e.kr";
+
+export default defineConfig(({ mode }) => {
+  // 접두사 없이 읽기 위해 세 번째 인자 "" (VITE_ 접두사 규칙을 쓰지 않음)
+  const env = loadEnv(mode, process.cwd(), "");
+  const BACKEND_URL = env.API_URL || DEFAULT_API_URL;
+
+  return {
+    plugins: [react(), svgr()],
+    // 클라이언트에는 API_URL 하나만 노출한다 (다른 환경 변수는 번들에 들어가지 않음)
+    define: {
+      "import.meta.env.API_URL": JSON.stringify(BACKEND_URL),
     },
-    proxy: {
-      "/api/ws/token": {
-        target: "https://danjitalk.duckdns.org",
-        changeOrigin: true,
-        secure: true,
-        cookieDomainRewrite: "localhost",
+    resolve: {
+      alias: {
+        "@": fileURLToPath(new URL("./src", import.meta.url)),
       },
-      "/api/ws": {
-        target: "https://danjitalk.duckdns.org",
-        changeOrigin: true,
-        ws: true,
-        secure: true,
-        rewrite: (path) => path, // 경로를 그대로 유지
-        configure: (proxy) => {
-          proxy.on('error', (err) => {
-            console.log('❌ [Vite Proxy] WebSocket proxy error:', err);
-          });
-          proxy.on('proxyReqWs', (_proxyReq, req) => {
-            console.log('🔌 [Vite Proxy] WebSocket proxy request:', req.url);
-          });
+    },
+    server: {
+      host: true,
+      port: 5173,
+      proxy: {
+        // WebSocket(STOMP) 연결
+        "/api/ws": {
+          target: BACKEND_URL,
+          changeOrigin: true,
+          secure: true,
+          ws: true,
+          cookieDomainRewrite: "localhost",
+        },
+        // REST API
+        "/api": {
+          target: BACKEND_URL,
+          changeOrigin: true,
+          secure: true,
+          cookieDomainRewrite: "localhost",
         },
       },
-      "/api": {
-        target: "https://danjitalk.duckdns.org",
-        changeOrigin: true,
-        secure: true,
-        // 쿠키 전달 설정
-        cookieDomainRewrite: "localhost",
-      },
     },
-  },
-  build: {
-    outDir: "dist",
-    emptyOutDir: true,
-    sourcemap: true,
-    target: ["es2015", "safari11", "chrome60", "firefox60", "edge18"],
-    minify: "terser",
-    chunkSizeWarningLimit: 1000,
-    rollupOptions: {
-      output: {
-        manualChunks: undefined,
-      },
+    build: {
+      outDir: "dist",
+      emptyOutDir: true,
+      sourcemap: true,
     },
-  },
-  preview: {
-    host: true,
-  },
-  optimizeDeps: {
-    include: ["react", "react-dom"],
-  },
-  esbuild: {
-    legalComments: "none",
-  },
+  };
 });

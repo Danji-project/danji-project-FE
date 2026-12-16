@@ -1,21 +1,19 @@
-.search__result__wrapper {
-  margin-top: 20px;
-}
+@use "@/styles/typography" as t;
 
-.search__result__header {
+.search-result {
   display: flex;
-  gap: 10px;
-  align-items: center;
-  > button {
-    width: 30px;
-    height: 30px;
-    cursor: pointer;
-  }
-  > div {
-    flex: 1;
-  }
-}
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding-bottom: var(--space-24);
 
-.search__result__skeleton {
-  padding: 0 20px;
+  &__count {
+    @include t.typo("body-02-rg");
+    color: var(--color-text-sub02);
+
+    strong {
+      @include t.typo("body-02-sb");
+      color: var(--color-blue);
+    }
+  }
 }

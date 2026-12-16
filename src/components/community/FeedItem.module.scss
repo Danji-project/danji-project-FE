@@ -1,0 +1,67 @@
+@use "@/styles/typography" as t;
+
+.feed-item {
+  border-bottom: 1px solid var(--color-stroke);
+
+  &__link {
+    display: flex;
+    gap: var(--space-12);
+    padding: var(--space-16) var(--page-padding-x);
+  }
+
+  &__text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--space-4);
+    min-width: 0;
+  }
+
+  &__title {
+    @include t.typo("body-01-sb");
+    overflow: hidden;
+    color: var(--color-text-main);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  &__contents {
+    @include t.typo("body-03-rg");
+    display: -webkit-box;
+    overflow: hidden;
+    color: var(--color-text-sub01);
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  &__meta,
+  &__counts {
+    @include t.typo("body-04-rg");
+    display: flex;
+    gap: var(--space-8);
+    color: var(--color-text-disabled01);
+  }
+
+  &__meta {
+    margin-top: var(--space-4);
+  }
+
+  &__counts li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+
+    svg {
+      width: var(--icon-12);
+      height: var(--icon-12);
+    }
+  }
+
+  &__thumb {
+    flex-shrink: 0;
+    width: var(--feed-thumb-size);
+    height: var(--feed-thumb-size);
+    border-radius: var(--radius-8);
+    object-fit: cover;
+  }
+}

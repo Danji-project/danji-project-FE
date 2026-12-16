@@ -1,0 +1,128 @@
+@use "@/styles/typography" as t;
+
+.feed-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: var(--page-padding-top) var(--page-padding-x) var(--space-16);
+  border-bottom: var(--space-8) solid var(--color-bg-back);
+
+  &__more {
+    display: flex;
+    color: var(--color-text-main);
+
+    svg {
+      width: var(--icon-24);
+      height: var(--icon-24);
+    }
+  }
+
+  &__writer-button {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    text-align: left;
+  }
+
+  &__writer-text {
+    @include t.typo("body-04-rg");
+    display: flex;
+    flex-direction: column;
+    color: var(--color-text-disabled01);
+
+    strong {
+      @include t.typo("body-02-sb");
+      color: var(--color-text-main);
+    }
+  }
+
+  &__title {
+    @include t.typo("title-03-sb");
+    margin-top: var(--space-8);
+    color: var(--color-text-main);
+    overflow-wrap: anywhere;
+  }
+
+  &__contents {
+    @include t.typo("body-01-rg");
+    color: var(--color-text-sub01);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  &__images {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+
+    img {
+      width: 100%;
+      border-radius: var(--radius-8);
+    }
+  }
+
+  &__actions {
+    display: flex;
+    gap: var(--space-16);
+    padding-top: var(--space-8);
+  }
+
+  &__action {
+    @include t.typo("body-03-rg");
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    color: var(--color-text-sub02);
+
+    svg {
+      width: var(--icon-16);
+      height: var(--icon-16);
+    }
+
+    &--liked svg {
+      color: var(--color-sub01-500);
+    }
+
+    &--scrapped svg {
+      color: var(--color-primary-500);
+    }
+  }
+
+  &__comments {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: var(--space-8) var(--page-padding-x) var(--space-16);
+  }
+
+  &__empty {
+    @include t.typo("body-03-rg");
+    padding: var(--space-24) 0;
+    color: var(--color-text-disabled01);
+    text-align: center;
+  }
+
+  &__more-comments {
+    @include t.typo("body-03-rg");
+    padding: var(--space-12) 0;
+    color: var(--color-text-sub02);
+  }
+
+  &__menu {
+    display: flex;
+    flex-direction: column;
+
+    button {
+      @include t.typo("body-01-rg");
+      width: 100%;
+      padding: var(--space-12) 0;
+      color: var(--color-text-main);
+      text-align: left;
+    }
+  }
+
+  // `&__menu button`보다 우선하도록 두 단계로
+  &__menu &__menu-danger {
+    color: var(--color-warning);
+  }
+}

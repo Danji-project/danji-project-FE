@@ -1,0 +1,52 @@
+@use "@/styles/typography" as t;
+
+.comment {
+  &__body {
+    display: flex;
+    gap: var(--space-8);
+    padding: var(--space-12) 0;
+  }
+
+  &--reply &__body {
+    padding-left: var(--space-40);
+  }
+
+  &__writer {
+    display: flex;
+    align-self: flex-start;
+  }
+
+  &__main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+
+  &__meta {
+    @include t.typo("body-04-rg");
+    display: flex;
+    gap: var(--space-8);
+    color: var(--color-text-disabled01);
+
+    strong {
+      @include t.typo("body-04-sb");
+      color: var(--color-text-main);
+    }
+  }
+
+  &__contents {
+    @include t.typo("body-02-rg");
+    color: var(--color-text-main);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  &__actions {
+    @include t.typo("body-04-rg");
+    display: flex;
+    gap: var(--space-12);
+    color: var(--color-text-sub02);
+  }
+}

@@ -1,0 +1,7 @@
+@use "@/styles/typography" as t;
+
+.search-empty {
+  @include t.typo("body-02-rg");
+  padding: var(--space-12) 0;
+  color: var(--color-text-disabled01);
+}

@@ -1,41 +1,43 @@
-interface MessageWithDate {
-  createdAt: string;
-}
+import dayjs from "dayjs";
 
-// 날짜 표시하기
-export const getRelativeTime = (dateString: string): string => {
-  const date = new Date(dateString);
-  const now = new Date();
+// 게시글·댓글 시각: 방금 전 / N분 전 / N시간 전 / 어제 / YYYY.MM.DD
+export const formatRelativeTime = (value: string, now = dayjs()): string => {
+  const date = dayjs(value);
+  if (!date.isValid()) return "";
 
-  const diff = now.getTime() - date.getTime(); // 밀리초 차이
-  const seconds = Math.floor(diff / 1000);
-  const minutes = Math.floor(seconds / 60);
-  const hours = Math.floor(minutes / 60);
-  const days = Math.floor(hours / 24);
-  const weeks = Math.floor(days / 7);
-
-  if (seconds < 60) return "방금 전";
+  const minutes = now.diff(date, "minute");
+  if (minutes < 1) return "방금 전";
   if (minutes < 60) return `${minutes}분 전`;
-  if (hours < 24) return `${hours}시간 전`;
-  if (days < 7) return `${days}일 전`;
-  if (weeks < 5) return `${weeks}주 전`;
 
-  // 한 달 이상 차이 날 때는 날짜 그대로 표시
-  const year = date.getFullYear();
-  const month = (date.getMonth() + 1).toString().padStart(2, "0");
-  const day = date.getDate().toString().padStart(2, "0");
-  return `${year}.${month}.${day}`;
+  const hours = now.diff(date, "hour");
+  if (hours < 24) return `${hours}시간 전`;
+  if (now.startOf("day").diff(date.startOf("day"), "day") === 1) return "어제";
+
+  return date.format("YYYY.MM.DD");
 };
 
-// 날짜별로 묶는 함수
-export const groupMessagesByDate = <T extends MessageWithDate>(
-  messages: T[],
-) => {
-  return messages.reduce((acc: Record<string, T[]>, msg: T) => {
-    const date = msg.createdAt.split("T")[0];
+// 상세 화면 시각: YYYY.MM.DD HH:mm
+export const formatDateTime = (value: string): string => {
+  const date = dayjs(value);
+  return date.isValid() ? date.format("YYYY.MM.DD HH:mm") : "";
+};
 
-    if (!acc[date]) acc[date] = [];
-    acc[date].push(msg);
-    return acc;
-  }, {} as Record<string, T[]>);
+// 채팅 메시지 시각: 오전 9:05 / 오후 3:20
+export const formatChatTime = (value: string): string => {
+  const date = dayjs(value);
+  if (!date.isValid()) return "";
+  return `${date.hour() < 12 ? "오전" : "오후"} ${date.format("h:mm")}`;
+};
+
+// 채팅 날짜 구분선: 2026년 12월 16일
+export const formatChatDate = (value: string): string => {
+  const date = dayjs(value);
+  return date.isValid() ? date.format("YYYY년 M월 D일") : "";
+};
+
+// 채팅 목록 시각: 오늘이면 시각, 아니면 상대 표기
+export const formatChatListTime = (value: string, now = dayjs()): string => {
+  const date = dayjs(value);
+  if (!date.isValid()) return "";
+  return date.isSame(now, "day") ? formatChatTime(value) : formatRelativeTime(value, now);
 };

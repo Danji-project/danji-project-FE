@@ -1,57 +1,112 @@
-import { useEffect, useState } from "react";
-import { IoIosArrowBack } from "react-icons/io";
+import { useState } from "react";
+import { Navigate, useNavigate, useSearchParams } from "react-router";
+import ApartCard from "@/components/common/apart-card/ApartCard";
+import ApartCardGrid from "@/components/common/apart-card/ApartCardGrid";
+import ApartCardSkeleton from "@/components/common/apart-card/ApartCardSkeleton";
+import ResultView from "@/components/common/result-view/ResultView";
+import SearchHeader from "@/components/search/SearchHeader";
+import { useInfiniteScroll } from "@/hooks/useInfiniteScroll";
+import { useSearchApartments } from "@/hooks/useSearch";
+import PageLayout from "@/layouts/PageLayout";
+import { getErrorMessage } from "@/utils/apiError";
+import { SEARCH_INIT_PATH, searchResultPath } from "@/utils/searchPath";
 import styles from "./SearchResult.module.scss";
-import SearchBox from "../../components/common/search-box/search-box";
-import { useNavigate, useSearchParams } from "react-router-dom";
-import SearchResultList from "./SearchResultList";
-import { useSearch } from "../../hooks/useSearch";
-import { useSearchTermStore } from "../../stores/useSearchTermStore";
-import SearchApartCardSkeleton from "../../components/common/search-apart-card/SearchApartCardSkeleton";
 
+const SKELETON_COUNT = 4;
+
+// Figma `검색화면 - 검색 결과`
 const SearchResult = () => {
-  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const keyword = searchParams.get("keyword");
-  const [searchContent, setSearchContent] = useState<string>(keyword!);
-  const { searchFunction, searchPending } = useSearch();
-  const { data: searchResultData } = useSearchTermStore();
+  const keyword = searchParams.get("keyword")?.trim() ?? "";
 
-  useEffect(() => {
-    if (keyword) {
-      searchFunction.mutate({ keyword, lastIndex: 0, limit: 10 });
+  if (!keyword) return <Navigate to={SEARCH_INIT_PATH} replace />;
+
+  // 검색어가 바뀌면 입력창 상태를 새로 시작
+  return <SearchResultView key={keyword} keyword={keyword} />;
+};
+
+const SearchResultView = ({ keyword }: { keyword: string }) => {
+  const navigate = useNavigate();
+  const [input, setInput] = useState(keyword);
+  const { data, error, isPending, isError, hasNextPage, isFetchingNextPage, fetchNextPage } =
+    useSearchApartments(keyword);
+
+  const sentinelRef = useInfiniteScroll<HTMLDivElement>(
+    () => fetchNextPage(),
+    hasNextPage && !isFetchingNextPage
+  );
+
+  const search = (next: string) => {
+    const trimmed = next.trim();
+    if (trimmed && trimmed !== keyword) navigate(searchResultPath(trimmed), { replace: true });
+  };
+
+  const apartments = data?.pages.flatMap((page) => page.apartments) ?? [];
+  const total = data?.pages[0]?.totalResultCount ?? 0;
+
+  const renderBody = () => {
+    if (isPending) {
+      return (
+        <ApartCardGrid>
+          {Array.from({ length: SKELETON_COUNT }, (_, i) => (
+            <ApartCardSkeleton key={i} />
+          ))}
+        </ApartCardGrid>
+      );
     }
-  }, [keyword]);
+    if (isError) {
+      return (
+        <ResultView
+          tone="error"
+          title="검색하지 못했어요"
+          description={getErrorMessage(error)}
+        />
+      );
+    }
+    if (apartments.length === 0) {
+      return (
+        <ResultView
+          tone="error"
+          title="검색 결과가 없어요"
+          description={
+            <>
+              단지명이나 지역명을 다시 확인하거나
+              <br />
+              다른 검색어로 찾아보세요.
+            </>
+          }
+        />
+      );
+    }
+    return (
+      <>
+        <ApartCardGrid>
+          {apartments.map((apartment) => (
+            <ApartCard key={apartment.id} apartment={apartment} bookmarkable />
+          ))}
+          {isFetchingNextPage && (
+            <>
+              <ApartCardSkeleton />
+              <ApartCardSkeleton />
+            </>
+          )}
+        </ApartCardGrid>
+        <div ref={sentinelRef} aria-hidden="true" />
+      </>
+    );
+  };
 
   return (
-    <div className={styles["search__result__wrapper"]}>
-      <div className={styles["search__result__header"]}>
-        <button>
-          <IoIosArrowBack size={20} />
-        </button>
-        <SearchBox
-          content={searchContent}
-          placeholder={""}
-          onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-            setSearchContent(e.target.value)
-          }
-          onSearch={() => {
-            if (!searchContent) {
-              return;
-            }
-            navigate(`/search/result?keyword=${searchContent}`);
-          }}
-        />
+    <PageLayout header={<SearchHeader value={input} onChange={setInput} onSubmit={search} />}>
+      <div className={styles["search-result"]}>
+        {!isPending && !isError && apartments.length > 0 && (
+          <p className={styles["search-result__count"]} aria-live="polite">
+            검색 결과 <strong>{total.toLocaleString()}</strong>건
+          </p>
+        )}
+        {renderBody()}
       </div>
-      {searchPending ? (
-        <div className={styles["search__result__skeleton"]}>
-          {Array.from({ length: 5 }).map((_, index) => (
-            <SearchApartCardSkeleton key={index} />
-          ))}
-        </div>
-      ) : (
-        <SearchResultList data={searchResultData} />
-      )}
-    </div>
+    </PageLayout>
   );
 };
 

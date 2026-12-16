@@ -1,16 +1,20 @@
-import { Navigate } from "react-router-dom";
+import type { ReactElement } from "react";
+import { Navigate, useLocation } from "react-router";
+import { useAuthStore } from "@/stores/useAuthStore";
 
 interface ProtectedRouteProps {
-  element: React.ReactElement;
+  element: ReactElement;
 }
 
+// 로그인이 필요한 화면. 로그인 후 원래 화면으로 돌아오도록 from을 넘긴다
 const ProtectedRoute = ({ element }: ProtectedRouteProps) => {
-  // localStorage에서 로그인 상태 확인
-  const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
+  const isLoggedIn = useAuthStore((s) => s.isLoggedIn);
+  const location = useLocation();
 
-  // 로그인하지 않았으면 로그인 페이지로 리다이렉트
   if (!isLoggedIn) {
-    return <Navigate to="/login" replace />;
+    return (
+      <Navigate to="/login" replace state={{ from: location.pathname + location.search }} />
+    );
   }
 
   return element;

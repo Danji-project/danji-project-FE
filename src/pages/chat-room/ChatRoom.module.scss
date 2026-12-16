@@ -1,0 +1,81 @@
+@use "@/styles/typography" as t;
+
+.chat-room {
+  &__menu-button {
+    display: flex;
+    color: var(--color-text-main);
+
+    svg {
+      width: var(--icon-24);
+      height: var(--icon-24);
+    }
+  }
+
+  &__status {
+    @include t.typo("body-03-rg");
+    padding: var(--space-40) var(--page-padding-x);
+    color: var(--color-text-disabled01);
+    text-align: center;
+  }
+
+  &__input {
+    position: sticky;
+    bottom: 0;
+    z-index: var(--z-header);
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    padding: var(--space-12) var(--page-padding-x);
+    border-top: 1px solid var(--color-stroke);
+    background-color: var(--color-bg-white);
+
+    input {
+      @include t.typo("body-02-rg");
+      flex: 1;
+      min-width: 0;
+      height: var(--search-height);
+      padding: 0 var(--space-16);
+      border: none;
+      border-radius: var(--radius-full);
+      outline: none;
+      background-color: var(--color-bg-back);
+
+      &::placeholder {
+        color: var(--color-text-disabled02);
+      }
+    }
+
+    button {
+      display: flex;
+      color: var(--color-primary-500);
+
+      &:disabled {
+        color: var(--color-text-disabled02);
+      }
+
+      svg {
+        width: var(--icon-24);
+        height: var(--icon-24);
+      }
+    }
+  }
+
+  &__members {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+    margin-bottom: var(--space-24);
+
+    li {
+      @include t.typo("body-02-rg");
+      display: flex;
+      align-items: center;
+      gap: var(--space-8);
+      color: var(--color-text-main);
+    }
+  }
+
+  &__leave {
+    color: var(--color-warning);
+  }
+}

@@ -1,31 +1,16 @@
-import { Outlet, useLocation } from "react-router-dom";
-import MainPage from "../pages/main/MainPage";
-import RegisterAccount from "../pages/register-account/RegisterAccount";
-import RegisterSuccess from "../pages/register-success/RegisterSuccess";
-import FindAccount from "../pages/find-account/FindAccount";
-import LoginPage from "../pages/login/loginPage";
+import { Navigate, Outlet } from "react-router";
+import { useAuthStore } from "@/stores/useAuthStore";
 
+// 비로그인 전용 화면(로그인·회원가입·계정 찾기)의 레이아웃 라우트.
+// 이미 로그인했으면 홈으로 보낸다
 const AuthRoutes = () => {
-  const location = useLocation();
+  const isLoggedIn = useAuthStore((s) => s.isLoggedIn);
 
-  const renderContent = () => {
-    switch (location.pathname) {
-      case "/":
-        return <MainPage />;
-      case "/login":
-        return <LoginPage />;
-      case "/register-account":
-        return <RegisterAccount />;
-      case "/register-success":
-        return <RegisterSuccess />;
-      case "find-account":
-        return <FindAccount />;
-      default:
-        return <Outlet />;
-    }
-  };
+  if (isLoggedIn) {
+    return <Navigate to="/" replace />;
+  }
 
-  return renderContent();
+  return <Outlet />;
 };
 
 export default AuthRoutes;

@@ -1,0 +1,22 @@
+.search-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: var(--header-height);
+  padding: 0 var(--page-padding-x) 0 var(--space-12);
+  background-color: var(--color-bg-white);
+
+  &__back {
+    display: flex;
+    flex-shrink: 0;
+    color: var(--color-text-main);
+
+    svg {
+      width: var(--icon-24);
+      height: var(--icon-24);
+    }
+  }
+}

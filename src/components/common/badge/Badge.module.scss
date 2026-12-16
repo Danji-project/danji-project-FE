@@ -1,0 +1,32 @@
+@use "@/styles/typography" as t;
+
+.badge {
+  @include t.typo("body-04-sb");
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  height: var(--badge-height);
+  padding: 0 var(--space-12);
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+
+  &--primary {
+    color: var(--color-primary-700);
+    background-color: var(--color-primary-100);
+  }
+
+  &--pink {
+    color: var(--color-sub01-700);
+    background-color: var(--color-sub01-100);
+  }
+
+  &--green {
+    color: var(--color-sub02-700);
+    background-color: var(--color-sub02-100);
+  }
+
+  &--gray {
+    color: var(--color-text-sub02);
+    background-color: var(--color-stroke);
+  }
+}
