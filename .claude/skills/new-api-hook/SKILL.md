@@ -17,7 +17,9 @@ FEED: {
 },
 ```
 
-백엔드 도메인(`danjitalk.duckdns.org`)을 코드에 쓰지 않는다.
+백엔드 도메인(`danjitalk.p-e.kr`)을 코드에 쓰지 않는다.
+
+요청·응답 형식은 Swagger에서 확인한다: `https://danjitalk.p-e.kr/swagger-ui/index.html` (JSON은 `/v3/api-docs`). 추측으로 필드명을 쓰지 않는다.
 
 ## 2. 응답 타입 정의
 

@@ -6,7 +6,7 @@
 
 - 주요 기능: 회원가입/로그인/계정 찾기, 아파트 검색 및 상세 정보, 내 단지 등록, 단지 커뮤니티(피드·댓글·좋아요·북마크), 1:1/단체 채팅, 마이페이지/설정
 - 화면 형태: 데스크톱에서는 모바일 기기 프레임(`PreviewDevice`, 390×698) 안에 앱을 띄우고 옆에 서비스 소개(`ServiceIntro`)를 보여줌. 920px 미만이면 모바일 레이아웃.
-- 백엔드: `https://danjitalk.duckdns.org` (REST `/api/*`, WebSocket STOMP `/api/ws/chat`)
+- 백엔드: `https://danjitalk.p-e.kr` (REST `/api/*`, WebSocket STOMP `/api/ws/chat`). API 명세는 Swagger `https://danjitalk.p-e.kr/swagger-ui/index.html` (JSON: `/v3/api-docs`)에서 확인한다. 예전 주소 `danjitalk.duckdns.org`는 더 이상 쓰지 않음
 - 배포: Vercel (`vercel.json`에서 `/api/*`를 백엔드로 rewrite, 나머지는 SPA fallback)
 - 환경 변수: `VITE_API_URL`(백엔드 주소). 소셜 로그인(`/oauth2/authorization/*`)처럼 `/api` 프록시를 거칠 수 없는 브라우저 이동에만 쓴다. 없으면 소셜 로그인 버튼을 숨긴다. 로컬은 `.env`, 배포는 Vercel 환경 변수에 설정
 

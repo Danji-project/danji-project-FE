@@ -3,7 +3,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import svgr from "vite-plugin-svgr";
 
-const BACKEND_URL = "https://danjitalk.duckdns.org";
+const BACKEND_URL = "https://danjitalk.p-e.kr";
 
 export default defineConfig({
   plugins: [react(), svgr()],
