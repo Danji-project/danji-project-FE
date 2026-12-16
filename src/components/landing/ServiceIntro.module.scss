@@ -1,0 +1,70 @@
+@use "@/styles/typography" as t;
+
+.service-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 480px;
+  height: var(--device-frame-height);
+  padding: var(--space-40) var(--space-32);
+  border-radius: var(--device-radius);
+  background-color: var(--color-bg-white);
+  box-shadow: var(--shadow-device);
+  text-align: center;
+
+  &__logo {
+    width: 66px;
+    margin-bottom: var(--space-16);
+  }
+
+  &__name {
+    @include t.typo("headline-04");
+    color: var(--color-blue);
+  }
+
+  &__slogan {
+    @include t.typo("body-01-rg");
+    margin-top: var(--space-8);
+    color: var(--color-text-sub01);
+  }
+
+  &__body {
+    margin: var(--space-40) 0;
+  }
+
+  &__title {
+    @include t.typo("headline-04");
+    margin-bottom: var(--space-16);
+  }
+
+  &__desc {
+    @include t.typo("body-01-rg");
+    color: var(--color-text-sub01);
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-12);
+    width: 100%;
+    padding: var(--space-20);
+    border: 1px solid var(--color-primary-100);
+    border-radius: var(--radius-20);
+  }
+
+  &__item {
+    @include t.typo("body-02-rg");
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-8);
+    padding: var(--space-16) 0;
+    border-radius: var(--radius-16);
+    @include t.glass;
+  }
+
+  &__icon {
+    width: var(--icon-24);
+    height: var(--icon-24);
+  }
+}

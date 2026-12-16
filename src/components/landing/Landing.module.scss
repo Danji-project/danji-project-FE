@@ -1,0 +1,20 @@
+.landing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-40);
+  min-height: 100vh;
+  padding: var(--space-24);
+  background-image: linear-gradient(
+    to bottom,
+    var(--color-bg-white) 0%,
+    var(--color-primary-100) 100%
+  );
+
+  &--mobile {
+    display: block;
+    min-height: auto;
+    padding: 0;
+    background: var(--color-bg-white);
+  }
+}

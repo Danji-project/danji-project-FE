@@ -1,0 +1,36 @@
+@use "@/styles/typography" as t;
+
+.tabs {
+  display: flex;
+  height: var(--tab-height);
+  border-bottom: 1px solid var(--color-stroke);
+  background-color: var(--color-bg-white);
+
+  &--sticky {
+    position: sticky;
+    top: var(--header-height);
+    z-index: var(--z-header);
+  }
+
+  &__item {
+    @include t.typo("body-01-rg");
+    position: relative;
+    flex: 1;
+    color: var(--color-text-disabled01);
+
+    &--active {
+      @include t.typo("body-01-sb");
+      color: var(--color-text-main);
+
+      &::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        bottom: -1px;
+        left: 0;
+        height: 2px;
+        background-color: var(--color-primary-500);
+      }
+    }
+  }
+}

@@ -1,0 +1,66 @@
+@use "@/styles/typography" as t;
+
+// 상태별 색은 가정값 (DESIGN_TOKENS §7: Figma 확인 필요)
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  padding: 0 var(--space-20);
+  border: 1px solid transparent;
+  border-radius: var(--radius-8);
+  white-space: nowrap;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+
+  &--full {
+    width: 100%;
+  }
+
+  &--l {
+    @include t.typo("button-01-sb");
+    height: var(--button-height-l);
+  }
+
+  &--m {
+    @include t.typo("button-02-sb");
+    height: var(--button-height-m);
+  }
+
+  &--primary {
+    color: var(--color-text-white);
+    background-color: var(--color-primary-500);
+    &:not(:disabled):hover {
+      background-color: var(--color-primary-600);
+    }
+  }
+
+  &--secondary {
+    color: var(--color-primary-700);
+    background-color: var(--color-primary-100);
+    &:not(:disabled):hover {
+      background-color: var(--color-primary-200);
+    }
+  }
+
+  &--dark {
+    color: var(--color-text-white);
+    background-color: var(--color-primary-900);
+  }
+
+  &--outline {
+    color: var(--color-text-sub01);
+    background-color: var(--color-bg-white);
+    border-color: var(--color-stroke);
+    &:not(:disabled):hover {
+      background-color: var(--color-bg-back);
+    }
+  }
+
+  &:disabled {
+    color: var(--color-text-disabled01);
+    background-color: var(--color-stroke);
+    border-color: transparent;
+  }
+}

@@ -1,0 +1,106 @@
+// 디자인 토큰 (docs/DESIGN_TOKENS.md)
+// 색상 HEX·rgba 값은 이 파일에만 둔다. 컴포넌트에서는 var(--토큰)만 사용.
+
+:root {
+  // primary
+  --color-primary-100: #eaf1ff;
+  --color-primary-200: #d5e4ff;
+  --color-primary-300: #c1d6ff;
+  --color-primary-400: #acc9ff;
+  --color-primary-500: #97bbff;
+  --color-primary-600: #7996cc;
+  --color-primary-700: #5b7099;
+  --color-primary-900: #1e2533;
+
+  // sub01 (핑크) / sub02 (그린)
+  --color-sub01-100: #ffeaef;
+  --color-sub01-500: #ff97b1;
+  --color-sub01-700: #995b6a;
+  --color-sub02-100: #dbf5db;
+  --color-sub02-500: #4bce4d;
+  --color-sub02-600: #3ca53e;
+  --color-sub02-700: #2d7c2e;
+
+  // text
+  --color-text-main: #111111;
+  --color-text-sub01: #505050;
+  --color-text-sub02: #767676;
+  --color-text-disabled01: #999999;
+  --color-text-disabled02: #c0c0c0;
+  --color-text-white: #ffffff;
+
+  // bg / line / state
+  --color-bg-white: #ffffff;
+  --color-bg-back: #f9fbff;
+  --color-bg-black: #111111;
+  --color-stroke: #ededed;
+  --color-warning: #d91c1c;
+  --color-blue: #3b68ff;
+  --color-dark-blue: #2b3f6c;
+
+  // 가정값: Figma 미확인 (DESIGN_TOKENS §7)
+  --color-dim: rgba(0, 0, 0, 0.5);
+
+  // effect
+  --shadow-blue: 0 0 2px rgba(59, 104, 255, 0.35);
+  --shadow-glass-inset: inset 0 0 3px rgba(59, 104, 255, 0.38);
+  --shadow-glass-outer: 0 0 4px rgba(59, 104, 255, 0.1);
+  --shadow-device:
+    0 20px 20px rgba(151, 187, 255, 0.15), 0 1px 1px rgb(151, 187, 255);
+  --shadow-popover: 0 4px 12px rgba(30, 37, 51, 0.12);
+
+  // layout
+  --device-width: 390px;
+  --device-height: 844px;
+  --device-frame-height: 698px; // 데스크톱 기기 프레임(노트북 화면 고려, 본문 스크롤)
+  --device-radius: 40px;
+  --statusbar-height: 44px;
+  --header-height: 56px;
+  --tab-height: 48px;
+  --home-indicator-height: 34px;
+  --page-padding-x: 20px;
+  --page-padding-top: 20px;
+  --sheet-padding-x: 40px;
+  --popup-width: 330px;
+  --side-nav-width: 245px;
+
+  // spacing
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+
+  // radius (가정값: Figma 미확인)
+  --radius-4: 4px;
+  --radius-8: 8px;
+  --radius-12: 12px;
+  --radius-16: 16px;
+  --radius-20: 20px;
+  --radius-full: 999px;
+
+  // component
+  --button-height-l: 52px;
+  --button-height-m: 40px;
+  --input-height: 52px;
+  --search-height: 42px;
+  --tag-height: 36px;
+  --badge-height: 28px;
+  --fab-size: 52px;
+  --toggle-width: 36px;
+  --toggle-height: 20px;
+  --checkbox-size: 20px;
+  --icon-12: 12px;
+  --icon-16: 16px;
+  --icon-24: 24px;
+
+  // z-index
+  --z-header: 10;
+  --z-fab: 20;
+  --z-dropdown: 30;
+  --z-overlay: 100;
+}

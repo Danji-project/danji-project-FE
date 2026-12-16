@@ -1,73 +1,34 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, type ReactNode } from "react";
+import { DeviceScreenContext } from "@/hooks/DeviceScreenContext";
+import { useIsMobile } from "@/hooks/useIsMobile";
 import StatusBar from "./StatusBar";
-import { useUserInfoMutation } from "../../hooks/useUserInfoMutation";
-import { useSidebarStore } from "../../stores/sidebarStore";
-import { usePendingStore } from "../../stores/usePendingStore";
-import { useUserInfoStore } from "../../stores/userStore";
-import SyncLoader from "react-spinners/SyncLoader";
-import { useRefPositioning } from "../../hooks/useRefPositioning";
+import styles from "./PreviewDevice.module.scss";
 
-const PreviewDevice = ({ children }: { children: React.ReactNode }) => {
-  const { isLogin } = useUserInfoStore();
-  const { isLoading } = useUserInfoMutation(isLogin);
-  const {
-    apartChatBlack,
-    profilePending,
-    modalPending,
-    findPending,
-    isLoginPending,
-    registerDimmed,
-  } = usePendingStore();
+interface PreviewDeviceProps {
+  children: ReactNode;
+}
 
-  const { isOpen: sidebarOpen } = useSidebarStore();
-  const [isMobile, setIsMobile] = useState(false);
-  const previewRef = useRef<HTMLDivElement>(null);
-
-  useRefPositioning(previewRef);
-
-  useEffect(() => {
-    const checkIsMobile = () => {
-      setIsMobile(window.innerWidth < 920);
-    };
-
-    checkIsMobile();
-    window.addEventListener("resize", checkIsMobile);
-    return () => window.removeEventListener("resize", checkIsMobile);
-  }, []);
+// 데스크톱: 390×698 기기 프레임 + 상태바·홈 인디케이터 장식, 본문만 스크롤
+// 모바일(920px 미만): 전체 화면, 상태바 대신 safe-area 여백
+const PreviewDevice = ({ children }: PreviewDeviceProps) => {
+  const isMobile = useIsMobile();
+  const [screen, setScreen] = useState<HTMLDivElement | null>(null);
 
   return (
     <div
-      ref={previewRef}
-      className={`preview-device ${
-        isLoading ||
-        sidebarOpen ||
-        apartChatBlack ||
-        profilePending ||
-        modalPending ||
-        isLoginPending ||
-        registerDimmed ||
-        findPending
-          ? "of-hidden"
-          : ""
-      }`}
+      className={`${styles["device"]} ${isMobile ? styles["device--mobile"] : ""}`}
     >
-      {(isLoading || isLoginPending || findPending) && (
-        <div className="div-background-black">
-          <SyncLoader color="#fff" />
+      {!isMobile && <StatusBar />}
+      <div ref={setScreen} className={styles["device__screen"]}>
+        <div id="device-scroll" className={styles["device__scroll"]}>
+          <DeviceScreenContext value={screen}>{children}</DeviceScreenContext>
+        </div>
+      </div>
+      {!isMobile && (
+        <div className={styles["device__home-indicator"]} aria-hidden="true">
+          <span />
         </div>
       )}
-      {(sidebarOpen || profilePending || modalPending || registerDimmed) && (
-        <div
-          className={`div-background-black-2 ${
-            isMobile ? "mobile-background-black-2" : ""
-          }`}
-        ></div>
-      )}
-      {/* apartChatBlack은 ApartChatModal의 modal__overlay에서 처리하므로 여기서는 제외 */}
-      <div className="app-container">
-        <StatusBar />
-        {children}
-      </div>
     </div>
   );
 };

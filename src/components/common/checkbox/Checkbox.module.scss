@@ -1,0 +1,51 @@
+@use "@/styles/typography" as t;
+
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  cursor: pointer;
+
+  &__input {
+    @include t.visually-hidden;
+  }
+
+  &__box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--checkbox-size);
+    height: var(--checkbox-size);
+    border: 1px solid var(--color-text-disabled02);
+    border-radius: var(--radius-4);
+    color: transparent;
+    background-color: var(--color-bg-white);
+    transition:
+      background-color 0.15s,
+      border-color 0.15s;
+
+    svg {
+      width: var(--icon-16);
+      height: var(--icon-16);
+    }
+  }
+
+  &__input:checked + &__box {
+    border-color: var(--color-primary-500);
+    color: var(--color-text-white);
+    background-color: var(--color-primary-500);
+  }
+
+  &__input:focus-visible + &__box {
+    @include t.focus-ring;
+  }
+
+  &__input:disabled + &__box {
+    background-color: var(--color-stroke);
+  }
+
+  &__label {
+    @include t.typo("body-02-rg");
+    color: var(--color-text-sub01);
+  }
+}
