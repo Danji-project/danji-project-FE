@@ -5,7 +5,7 @@ import BottomCta from "@/components/common/bottom-cta/BottomCta";
 import Button from "@/components/common/button/Button";
 import Popup from "@/components/common/popup/Popup";
 import ResultView from "@/components/common/result-view/ResultView";
-import ReservationSummary from "@/components/facility/ReservationSummary";
+import InfoCard from "@/components/common/info-card/InfoCard";
 import { useCancelReservation, useReservation } from "@/hooks/useFacilityReservation";
 import Header from "@/layouts/Header";
 import PageLayout from "@/layouts/PageLayout";
@@ -57,7 +57,7 @@ const ReservationDetail = () => {
           <Badge tone={RESERVATION_STATE_TONE[current]}>{RESERVATION_STATE_LABEL[current]}</Badge>
           <h2>{reservation.facilityName}</h2>
         </div>
-        <ReservationSummary
+        <InfoCard
           rows={[
             ["위치", reservation.facilityLocation || "-"],
             ["날짜", formatReservationDate(reservation.date)],

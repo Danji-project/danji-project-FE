@@ -1,0 +1,99 @@
+@use "@/styles/typography" as t;
+
+.visitor-cars {
+  &__add {
+    @include t.typo("button-02-sb");
+    display: inline-flex;
+    gap: var(--space-2);
+    align-items: center;
+    color: var(--color-primary-600);
+
+    svg {
+      width: var(--icon-16);
+      height: var(--icon-16);
+    }
+
+    &:focus-visible {
+      @include t.focus-ring;
+    }
+  }
+
+  &__item {
+    display: flex;
+    gap: var(--space-12);
+    align-items: center;
+    padding: var(--space-16) var(--page-padding-x);
+    border-bottom: 1px solid var(--color-stroke);
+  }
+
+  &__icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--avatar-40);
+    height: var(--avatar-40);
+    border-radius: var(--radius-full);
+    color: var(--color-primary-500);
+    background-color: var(--color-primary-100);
+
+    svg {
+      width: var(--icon-24);
+      height: var(--icon-24);
+    }
+  }
+
+  &__text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--space-4);
+    min-width: 0;
+  }
+
+  &__title {
+    display: flex;
+    gap: var(--space-8);
+    align-items: center;
+
+    h3 {
+      @include t.typo("body-01-sb");
+      color: var(--color-text-main);
+    }
+  }
+
+  &__meta {
+    @include t.typo("body-03-rg");
+    color: var(--color-text-sub01);
+  }
+
+  &__sub {
+    @include t.typo("body-04-rg");
+    overflow: hidden;
+    color: var(--color-text-sub02);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  &__chevron {
+    flex-shrink: 0;
+    width: var(--icon-16);
+    height: var(--icon-16);
+    color: var(--color-text-disabled01);
+  }
+
+  &__status {
+    @include t.typo("body-03-rg");
+    padding: var(--space-20);
+    color: var(--color-text-disabled01);
+    text-align: center;
+  }
+
+  &__result {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--space-20);
+    padding: var(--page-padding-top) var(--page-padding-x);
+  }
+}

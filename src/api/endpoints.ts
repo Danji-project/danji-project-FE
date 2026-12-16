@@ -34,6 +34,12 @@ export const API_ENDPOINTS = {
     /** POST: 예약 (로그인, 해당 단지 입주민만) */
     RESERVATIONS: (facilityId: number) => `/facilities/${facilityId}/reservations`,
   },
+  VISITOR_CARS: {
+    /** GET 내 목록(?apartmentId), POST 등록 */
+    BASE: "/visitor-cars",
+    /** GET 상세, DELETE 삭제 */
+    DETAIL: (carId: number) => `/visitor-cars/${carId}`,
+  },
   FACILITY_RESERVATIONS: {
     MINE: "/facility-reservations/me",
     /** GET 상세, DELETE 취소 */

@@ -4,7 +4,7 @@ import Button from "@/components/common/button/Button";
 import BottomCta from "@/components/common/bottom-cta/BottomCta";
 import Popup from "@/components/common/popup/Popup";
 import ResultView from "@/components/common/result-view/ResultView";
-import ReservationSummary, { type SummaryRow } from "@/components/facility/ReservationSummary";
+import InfoCard, { type InfoRow } from "@/components/common/info-card/InfoCard";
 import { useFacilityDetail } from "@/hooks/useFacility";
 import {
   RESERVATION_MAX_DAYS_AHEAD,
@@ -79,7 +79,7 @@ const FacilityReserve = () => {
     if (!next || (seat != null && reservedSeatsIn(slots, next).has(seat))) setSeat(null);
   };
 
-  const summaryRows = (): SummaryRow[] => {
+  const summaryRows = (): InfoRow[] => {
     if (!facility || !range || !availability) return [];
     const { startTime, endTime } = rangeTimes(slots, range);
     const minutes = (range.end - range.start + 1) * availability.reservationUnitMinutes;
@@ -87,7 +87,7 @@ const FacilityReserve = () => {
       ["시설", facility.name],
       ["날짜", formatReservationDate(date)],
       ["시간", `${startTime} ~ ${endTime} (${formatMinutes(minutes)})`],
-      ...(seat != null ? ([["좌석", `${seat}번`]] as SummaryRow[]) : []),
+      ...(seat != null ? ([["좌석", `${seat}번`]] as InfoRow[]) : []),
       ["이용 요금", formatFee(facility.fee)],
     ];
   };
@@ -185,7 +185,7 @@ const FacilityReserve = () => {
       return (
         <div className={styles["facility-reserve"]}>
           <ResultView title="예약이 완료됐어요" description="이용 시작 전까지 예약 내역에서 취소할 수 있어요." />
-          <ReservationSummary rows={summaryRows()} />
+          <InfoCard rows={summaryRows()} />
         </div>
       );
     }
@@ -194,7 +194,7 @@ const FacilityReserve = () => {
       return (
         <div className={styles["facility-reserve"]}>
           <h2 className={styles["facility-reserve__title"]}>예약 내용을 확인해 주세요</h2>
-          <ReservationSummary rows={summaryRows()} />
+          <InfoCard rows={summaryRows()} />
           <p className={styles["facility-reserve__hint"]}>이용 시작 전까지 예약 내역에서 취소할 수 있어요.</p>
         </div>
       );

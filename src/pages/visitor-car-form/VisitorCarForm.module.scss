@@ -1,0 +1,92 @@
+@use "@/styles/typography" as t;
+
+.visitor-car-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+  padding-bottom: var(--space-32);
+
+  &__apartment {
+    @include t.typo("body-02-rg");
+    color: var(--color-text-sub01);
+
+    strong {
+      @include t.typo("body-02-sb");
+      color: var(--color-primary-700);
+    }
+  }
+
+  // 방문 시작·종료 (datetime-local은 폭이 넓어 세로로 쌓는다)
+  &__period {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+  }
+
+  &__hint,
+  &__error {
+    @include t.typo("body-04-rg");
+    margin-top: calc(var(--space-12) * -1);
+  }
+
+  &__hint {
+    color: var(--color-text-sub02);
+  }
+
+  &__error {
+    color: var(--color-warning);
+  }
+
+  &__fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    legend {
+      @include t.typo("body-02-sb");
+      margin-bottom: var(--space-8);
+      padding: 0;
+      color: var(--color-text-main);
+    }
+  }
+
+  &__label {
+    @include t.typo("body-02-sb");
+    color: var(--color-text-main);
+  }
+
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+  }
+
+  &__textarea {
+    @include t.typo("body-01-rg");
+    min-height: var(--apart-photo-height);
+    padding: var(--space-12) var(--space-16);
+    border: 1px solid var(--color-stroke);
+    border-radius: var(--radius-8);
+    color: var(--color-text-main);
+    resize: vertical;
+
+    &::placeholder {
+      color: var(--color-text-disabled02);
+    }
+
+    &:focus {
+      border-color: var(--color-primary-500);
+      outline: none;
+    }
+  }
+
+  &__count {
+    @include t.typo("body-04-rg");
+    align-self: flex-end;
+    color: var(--color-text-disabled01);
+  }
+}

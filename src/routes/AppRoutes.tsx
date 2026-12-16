@@ -27,6 +27,9 @@ import SearchInit from "@/pages/search-init/SearchInit";
 import SearchResult from "@/pages/search-result/SearchResult";
 import Settings from "@/pages/settings/Settings";
 import UiPreview from "@/pages/ui-preview/UiPreview";
+import VisitorCarDetail from "@/pages/visitor-car-detail/VisitorCarDetail";
+import VisitorCarForm from "@/pages/visitor-car-form/VisitorCarForm";
+import VisitorCars from "@/pages/visitor-cars/VisitorCars";
 import Withdraw from "@/pages/withdraw/Withdraw";
 import WithdrawComplete from "@/pages/withdraw-complete/WithdrawComplete";
 import AuthRoutes from "./AuthRoutes";
@@ -55,6 +58,9 @@ const AppRoutes = () => {
         element={<ProtectedRoute element={<FacilityReserve />} />}
       />
       <Route path="/my-reservations" element={<ProtectedRoute element={<MyReservations />} />} />
+      <Route path="/visitor-car" element={<ProtectedRoute element={<VisitorCars />} />} />
+      <Route path="/visitor-car/new" element={<ProtectedRoute element={<VisitorCarForm />} />} />
+      <Route path="/visitor-car/:carId" element={<ProtectedRoute element={<VisitorCarDetail />} />} />
       <Route
         path="/my-reservations/:reservationId"
         element={<ProtectedRoute element={<ReservationDetail />} />}
