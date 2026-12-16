@@ -2,11 +2,12 @@ import { Navigate, Route, Routes } from "react-router";
 import ApartDetailLayout from "@/pages/apart-detail/ApartDetailLayout";
 import ApartInfoTab from "@/pages/apart-detail/ApartInfoTab";
 import CommunityTab from "@/pages/apart-detail/CommunityTab";
-import PreparingTab from "@/pages/apart-detail/PreparingTab";
+import FacilityTab from "@/pages/apart-detail/FacilityTab";
 import ApartSetting from "@/pages/apart-setting/ApartSetting";
 import Bookmarks from "@/pages/bookmarks/Bookmarks";
 import ChatHome from "@/pages/chat-home/ChatHome";
 import ChatRoom from "@/pages/chat-room/ChatRoom";
+import FacilityDetail from "@/pages/facility-detail/FacilityDetail";
 import FeedDetail from "@/pages/feed-detail/FeedDetail";
 import FeedWrite from "@/pages/feed-write/FeedWrite";
 import FindAccount from "@/pages/find-account/FindAccount";
@@ -41,9 +42,11 @@ const AppRoutes = () => {
       <Route path="/apart-info/:apartmentId" element={<ApartDetailLayout />}>
         <Route index element={<ApartInfoTab />} />
         <Route path="community" element={<CommunityTab key="community" />} />
-        <Route path="facility" element={<PreparingTab title="시설 정보는 준비 중이에요" />} />
+        <Route path="facility" element={<FacilityTab />} />
         <Route path="notice" element={<CommunityTab key="notice" feedType="NOTICE" />} />
       </Route>
+
+      <Route path="/apart-info/:apartmentId/facility/:facilityId" element={<FacilityDetail />} />
 
       {/* 로그인 필요 (상세·댓글은 서버가 로그인 사용자 기준으로 응답) */}
       <Route
