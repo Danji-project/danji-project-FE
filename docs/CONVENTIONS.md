@@ -20,7 +20,7 @@
 
 ## API / 데이터
 
-- 서버 요청은 반드시 `/api` 경로로 보냄 (개발: Vite proxy, 배포: Vercel rewrite). 백엔드 도메인을 코드에 직접 쓰지 않음
+- 서버 요청은 반드시 `/api` 경로로 보냄 (개발: Vite proxy, 배포: Cloudflare Worker `worker/index.ts`). 백엔드 도메인을 코드에 직접 쓰지 않음
 - 인증은 쿠키 기반(`withCredentials: true`). 토큰을 localStorage에 저장하지 않음. 로그인 여부 플래그만 `localStorage.isLoggedIn`, 사용자 정보는 `localStorage.userData` + `useUserInfoStore`
 - 서버 통신은 `src/hooks/`의 커스텀 훅으로 감싸서 컴포넌트에서 사용
   - 조회는 `useQuery`, 생성·수정·삭제는 `useMutation`

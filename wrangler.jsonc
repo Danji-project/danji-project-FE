@@ -1,0 +1,21 @@
+// Cloudflare Workers 배포 설정 (https://developers.cloudflare.com/workers/wrangler/configuration/)
+// 빌드 결과(dist)를 정적 자산으로 올리고, /api/* 요청만 Worker(worker/index.ts)가 백엔드로 넘긴다.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Cloudflare 대시보드의 Worker 이름과 같아야 한다 (danji-project-fe.<계정>.workers.dev)
+  "name": "danji-project-fe",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // 없는 경로는 index.html (SPA 라우팅)
+    "not_found_handling": "single-page-application",
+    // /api/* 는 정적 자산보다 Worker가 먼저 받는다
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    // 프록시 대상 백엔드. 바꾸려면 대시보드의 Worker 변수로 덮어쓴다
+    "API_URL": "https://danjitalk.p-e.kr"
+  }
+}

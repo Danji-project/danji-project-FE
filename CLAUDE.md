@@ -6,12 +6,12 @@
 
 - 주요 기능: 회원가입/로그인/계정 찾기, 아파트 검색 및 상세 정보, 내 단지 등록, 단지 커뮤니티(피드·댓글·좋아요·북마크), 1:1/단체 채팅, 마이페이지/설정
 - 화면 형태: 데스크톱에서는 모바일 기기 프레임(`PreviewDevice`, 390×698) 안에 앱을 띄우고 옆에 서비스 소개(`ServiceIntro`)를 보여줌. 920px 미만이면 모바일 레이아웃.
-- 백엔드: `https://danjitalk.p-e.kr` (REST `/api/*`, WebSocket STOMP `/api/ws/chat`). 채팅 WebSocket은 Vercel rewrite를 거치지 않고 `API_URL`로 직접 연결한다(`src/api/chatSocket.ts`). `/topic/chat/{id}` 구독 취소는 서버에서 **채팅방 나가기**로 처리되므로 화면을 떠날 때 구독을 풀지 않는다. API 명세는 Swagger `https://danjitalk.p-e.kr/swagger-ui/index.html` (JSON: `/v3/api-docs`)에서 확인한다. 예전 주소 `danjitalk.duckdns.org`는 더 이상 쓰지 않음
-- 배포: Vercel (`vercel.json`에서 `/api/*`를 백엔드로 rewrite, 나머지는 SPA fallback)
+- 백엔드: `https://danjitalk.p-e.kr` (REST `/api/*`, WebSocket STOMP `/api/ws/chat`). 채팅 WebSocket은 `/api` 프록시를 거치지 않고 `API_URL`로 직접 연결한다(`src/api/chatSocket.ts`). `/topic/chat/{id}` 구독 취소는 서버에서 **채팅방 나가기**로 처리되므로 화면을 떠날 때 구독을 풀지 않는다. API 명세는 Swagger `https://danjitalk.p-e.kr/swagger-ui/index.html` (JSON: `/v3/api-docs`)에서 확인한다. 예전 주소 `danjitalk.duckdns.org`는 더 이상 쓰지 않음
+- 배포: Cloudflare Workers (`wrangler.jsonc`). `dist`를 정적 자산으로 올리고 없는 경로는 `index.html`(SPA fallback). `/api/*`는 `worker/index.ts`가 백엔드(`API_URL` 변수)로 프록시한다. 응답 헤더는 `public/_headers`. 로컬에서 배포 환경 확인은 `yarn preview:worker`(http://localhost:8787), 배포는 `yarn deploy` 또는 Cloudflare Git 연동
 - 환경 변수: `.env.example` 참고 (`cp .env.example .env`). `VITE_` 접두사를 쓰지 않는다.
   - `API_URL`(백엔드 주소, 기본 `https://danjitalk.p-e.kr`): 개발 서버 `/api` 프록시 대상 + 소셜 로그인(`/oauth2/authorization/*`) 이동 주소
   - 클라이언트에 노출할 값은 `vite.config.ts`의 `define`에 하나씩 명시하고 `src/types/env.d.ts`에 타입을 추가한다 (그 외 환경 변수는 번들에 들어가지 않음)
-  - 로컬은 `.env`, 배포는 Vercel 환경 변수에 같은 이름으로 설정
+  - 로컬은 `.env`, 배포는 Cloudflare 빌드 환경 변수에 같은 이름으로 설정 (Worker 런타임의 프록시 대상은 `wrangler.jsonc`의 `vars.API_URL`)
 
 ## 2. 기술 스택
 
@@ -35,6 +35,8 @@ yarn dev        # 개발 서버 (http://localhost:5173, /api 는 백엔드로 �
 yarn build      # tsc -b && vite build  → 타입 에러가 있으면 빌드 실패
 yarn lint       # eslint
 yarn preview    # 빌드 결과 미리보기
+yarn preview:worker  # 빌드 후 Cloudflare Worker로 실행 (/api 프록시 포함, :8787)
+yarn deploy     # 빌드 후 Cloudflare Workers 배포 (wrangler 로그인 필요)
 ```
 
 작업 후에는 최소한 `yarn build`(타입 체크 포함)와 `yarn lint`를 통과시킬 것.
