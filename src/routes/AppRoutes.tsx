@@ -8,17 +8,20 @@ import Bookmarks from "@/pages/bookmarks/Bookmarks";
 import ChatHome from "@/pages/chat-home/ChatHome";
 import ChatRoom from "@/pages/chat-room/ChatRoom";
 import FacilityDetail from "@/pages/facility-detail/FacilityDetail";
+import FacilityReserve from "@/pages/facility-reserve/FacilityReserve";
 import FeedDetail from "@/pages/feed-detail/FeedDetail";
 import FeedWrite from "@/pages/feed-write/FeedWrite";
 import FindAccount from "@/pages/find-account/FindAccount";
 import LoginPage from "@/pages/login/LoginPage";
 import MainPage from "@/pages/main/MainPage";
 import MyPage from "@/pages/my-page/MyPage";
+import MyReservations from "@/pages/my-reservations/MyReservations";
 import OAuthRedirect from "@/pages/oauth-redirect/OAuthRedirect";
 import ProfileEdit from "@/pages/profile-edit/ProfileEdit";
 import RegisterAccount from "@/pages/register-account/RegisterAccount";
 import RegisterEmail from "@/pages/register-email/RegisterEmail";
 import RegisterSuccess from "@/pages/register-success/RegisterSuccess";
+import ReservationDetail from "@/pages/reservation-detail/ReservationDetail";
 import ResetPassword from "@/pages/reset-password/ResetPassword";
 import SearchInit from "@/pages/search-init/SearchInit";
 import SearchResult from "@/pages/search-result/SearchResult";
@@ -47,6 +50,15 @@ const AppRoutes = () => {
       </Route>
 
       <Route path="/apart-info/:apartmentId/facility/:facilityId" element={<FacilityDetail />} />
+      <Route
+        path="/apart-info/:apartmentId/facility/:facilityId/reserve"
+        element={<ProtectedRoute element={<FacilityReserve />} />}
+      />
+      <Route path="/my-reservations" element={<ProtectedRoute element={<MyReservations />} />} />
+      <Route
+        path="/my-reservations/:reservationId"
+        element={<ProtectedRoute element={<ReservationDetail />} />}
+      />
 
       {/* 로그인 필요 (상세·댓글은 서버가 로그인 사용자 기준으로 응답) */}
       <Route

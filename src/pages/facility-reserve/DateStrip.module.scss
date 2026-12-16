@@ -1,0 +1,55 @@
+@use "@/styles/typography" as t;
+
+.date-strip {
+  display: flex;
+  gap: var(--space-8);
+  margin: 0 calc(var(--page-padding-x) * -1);
+  padding: 0 var(--page-padding-x);
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  &__day {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    align-items: center;
+    justify-content: center;
+    width: var(--space-40);
+    padding: var(--space-8) 0;
+    border: 1px solid var(--color-stroke);
+    border-radius: var(--radius-12);
+    color: var(--color-text-main);
+    background-color: var(--color-bg-white);
+
+    &--sunday .date-strip__weekday {
+      color: var(--color-warning);
+    }
+
+    &--selected {
+      border-color: var(--color-primary-500);
+      color: var(--color-text-white);
+      background-color: var(--color-primary-500);
+
+      .date-strip__weekday {
+        color: var(--color-text-white);
+      }
+    }
+
+    &:focus-visible {
+      @include t.focus-ring;
+    }
+  }
+
+  &__weekday {
+    @include t.typo("body-04-rg");
+    color: var(--color-text-sub02);
+  }
+
+  &__date {
+    @include t.typo("body-01-sb");
+  }
+}

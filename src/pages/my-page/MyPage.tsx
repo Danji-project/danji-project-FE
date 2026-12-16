@@ -15,6 +15,7 @@ import styles from "./MyPage.module.scss";
 
 const MENU = [
   { label: "즐겨찾기", to: "/bookmarks" },
+  { label: "시설 예약 내역", to: "/my-reservations" },
   { label: "채팅", to: "/chatting" },
   { label: "설정", to: "/settings" },
 ];

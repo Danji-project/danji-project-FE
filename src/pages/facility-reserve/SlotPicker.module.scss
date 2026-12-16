@@ -1,0 +1,53 @@
+@use "@/styles/typography" as t;
+
+.slot-picker {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-8);
+
+  &__slot {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    align-items: center;
+    width: 100%;
+    padding: var(--space-8) 0;
+    border: 1px solid var(--color-stroke);
+    border-radius: var(--radius-8);
+    color: var(--color-text-main);
+    background-color: var(--color-bg-white);
+
+    &--selected {
+      border-color: var(--color-primary-500);
+      color: var(--color-primary-700);
+      background-color: var(--color-primary-100);
+
+      .slot-picker__caption {
+        color: var(--color-primary-600);
+      }
+    }
+
+    &:disabled {
+      color: var(--color-text-disabled01);
+      background-color: var(--color-bg-back);
+      cursor: not-allowed;
+
+      .slot-picker__caption {
+        color: var(--color-text-disabled01);
+      }
+    }
+
+    &:focus-visible {
+      @include t.focus-ring;
+    }
+  }
+
+  &__time {
+    @include t.typo("body-02-sb");
+  }
+
+  &__caption {
+    @include t.typo("body-04-rg");
+    color: var(--color-text-sub02);
+  }
+}
