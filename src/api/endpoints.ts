@@ -14,6 +14,10 @@ export const API_ENDPOINTS = {
     FIND_ID: "/member/find-id",
     RESET_PASSWORD: "/member/reset-password",
   },
+  MEMBER_APARTMENTS: {
+    BASE: "/member-apartments",
+    DETAIL: (memberApartmentId: number) => `/member-apartments/${memberApartmentId}`,
+  },
   MAIL: {
     SEND_CODE: "/mail/certification-code/send",
     VERIFY_CODE: "/mail/certification-code/verify",

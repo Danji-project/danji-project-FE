@@ -1,0 +1,162 @@
+@use "@/styles/typography" as t;
+
+.my-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+  padding-bottom: var(--space-32);
+
+  &__profile {
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+  }
+
+  &__profile-text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+
+    strong {
+      @include t.typo("title-04-sb");
+      color: var(--color-text-main);
+    }
+
+    span {
+      @include t.typo("body-04-rg");
+      overflow: hidden;
+      color: var(--color-text-sub02);
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    padding: var(--space-20) var(--space-16);
+    border: 1px solid var(--color-stroke);
+    border-radius: var(--radius-12);
+  }
+
+  &__card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    h2 {
+      @include t.typo("body-02-sb");
+      color: var(--color-text-sub02);
+    }
+  }
+
+  &__card-link {
+    @include t.typo("body-03-rg");
+    color: var(--color-blue);
+  }
+
+  &__apart-name {
+    @include t.typo("title-03-sb");
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    color: var(--color-text-main);
+
+    svg {
+      width: var(--icon-16);
+      height: var(--icon-16);
+      color: var(--color-text-disabled01);
+    }
+  }
+
+  &__apart-location {
+    @include t.typo("body-03-rg");
+    color: var(--color-text-sub02);
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    margin-top: var(--space-8);
+    padding-top: var(--space-12);
+    border-top: 1px solid var(--color-stroke);
+
+    div {
+      display: grid;
+      grid-template-columns: var(--info-label-width) minmax(0, 1fr);
+      gap: var(--space-8);
+    }
+
+    dt {
+      @include t.typo("body-02-rg");
+      color: var(--color-text-sub02);
+    }
+
+    dd {
+      @include t.typo("body-02-sb");
+      color: var(--color-text-main);
+      overflow-wrap: anywhere;
+    }
+  }
+
+  &__unregister {
+    @include t.typo("body-03-rg");
+    align-self: flex-end;
+    margin-top: var(--space-8);
+    color: var(--color-text-sub02);
+    text-decoration: underline;
+  }
+
+  &__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+
+    p {
+      @include t.typo("body-02-rg");
+      color: var(--color-text-sub01);
+
+      &:first-child {
+        @include t.typo("body-01-sb");
+        color: var(--color-text-main);
+      }
+    }
+
+    button {
+      margin-top: var(--space-12);
+    }
+  }
+
+  &__menu {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--color-stroke);
+
+    a {
+      @include t.typo("body-01-rg");
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-16) 0;
+      border-bottom: 1px solid var(--color-stroke);
+      color: var(--color-text-main);
+
+      svg {
+        width: var(--icon-16);
+        height: var(--icon-16);
+        color: var(--color-text-disabled02);
+      }
+    }
+  }
+
+  &__logout {
+    @include t.typo("body-02-rg");
+    align-self: flex-start;
+    color: var(--color-text-sub02);
+    text-decoration: underline;
+  }
+}

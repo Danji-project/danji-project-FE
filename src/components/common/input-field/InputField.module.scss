@@ -6,6 +6,8 @@
   flex-direction: column;
   gap: var(--space-4);
   width: 100%;
+  // 2열 배치(동·호수) 등 좁은 칸에서도 줄어들도록
+  min-width: 0;
 
   &__label {
     @include t.typo("body-02-sb");
@@ -22,6 +24,7 @@
     flex: 1;
     align-items: center;
     gap: var(--space-8);
+    min-width: 0;
     height: var(--input-height);
     padding: 0 var(--space-16);
     border: 1px solid var(--color-stroke);
@@ -46,6 +49,7 @@
   &__input {
     @include t.typo("body-01-rg");
     flex: 1;
+    width: 100%; // input 기본 폭(size=20)이 칸을 밀어내지 않도록
     min-width: 0;
     height: 100%;
     border: none;

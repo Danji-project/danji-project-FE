@@ -1,0 +1,46 @@
+@use "@/styles/typography" as t;
+
+.profile-edit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+  padding-bottom: var(--space-24);
+
+  &__avatar {
+    position: relative;
+    align-self: center;
+  }
+
+  &__camera {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--icon-24);
+    height: var(--icon-24);
+    border: 1px solid var(--color-stroke);
+    border-radius: var(--radius-full);
+    background-color: var(--color-bg-white);
+    color: var(--color-text-sub01);
+
+    svg {
+      width: var(--icon-16);
+      height: var(--icon-16);
+    }
+  }
+
+  &__password {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-20);
+    padding-top: var(--space-20);
+    border-top: 1px solid var(--color-stroke);
+
+    > p {
+      @include t.typo("body-03-rg");
+      color: var(--color-text-sub02);
+    }
+  }
+}
