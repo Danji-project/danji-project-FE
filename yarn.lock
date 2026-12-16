@@ -806,6 +806,11 @@
   resolved "https://registry.yarnpkg.com/@solid-primitives/utils/-/utils-6.4.3.tgz#a3b803bc5d9fb75bf82cd69b8047a8df1851dc9e"
   integrity sha512-pA2KlF4s+tQEFWB403KY7+iRxykvd6GFjzTazgGSV54hi+p+Q52cChe4kU2+z0ietQu67VmHh7xxNmU1NEqUnw==
 
+"@stomp/stompjs@^7.5.0":
+  version "7.5.0"
+  resolved "https://registry.yarnpkg.com/@stomp/stompjs/-/stompjs-7.5.0.tgz#c51bf1b32da28654301211a82ff649351ecbb4d1"
+  integrity sha512-xh3sdzEYH8M+krQGBOgj+U0BLBHd7ccTj8YM3mVxaULMTW/wx2QBWf448pilRiWZKjglhDmNILxM3W+j/Ch9uw==
+
 "@svgr/babel-plugin-add-jsx-attribute@8.0.0":
   version "8.0.0"
   resolved "https://registry.yarnpkg.com/@svgr/babel-plugin-add-jsx-attribute/-/babel-plugin-add-jsx-attribute-8.0.0.tgz#4001f5d5dd87fa13303e36ee106e3ff3a7eb8b22"

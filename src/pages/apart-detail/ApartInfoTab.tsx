@@ -36,10 +36,10 @@ const ApartInfoTab = () => {
     setChatSheetOpen(true);
   };
 
-  // 채팅방 입장(STOMP 구독)은 5단계 채팅 화면에서 처리한다
+  // 채팅방 화면에서 구독하면 서버가 참여 처리한다
   const joinChat = () => {
     setChatSheetOpen(false);
-    navigate(`/chatting?roomId=${apartment.chatroomId}`);
+    navigate(`/chatting/room/${apartment.chatroomId}`);
   };
 
   return (

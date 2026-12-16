@@ -1,0 +1,89 @@
+@use "@/styles/typography" as t;
+
+.message-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-16) var(--page-padding-x);
+
+  &__date,
+  &__notice {
+    @include t.typo("body-04-rg");
+    align-self: center;
+    margin: var(--space-8) 0;
+    padding: var(--space-2) var(--space-12);
+    border-radius: var(--radius-full);
+    background-color: var(--color-bg-back);
+    color: var(--color-text-sub02);
+  }
+
+  &__row {
+    display: flex;
+    gap: var(--space-8);
+    max-width: 85%;
+
+    &--continued {
+      margin-top: calc(var(--space-4) * -1);
+    }
+
+    &--mine {
+      align-self: flex-end;
+    }
+  }
+
+  &__avatar {
+    flex-shrink: 0;
+    width: var(--avatar-32);
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    min-width: 0;
+  }
+
+  &__name {
+    @include t.typo("body-04-sb");
+    color: var(--color-text-sub01);
+  }
+
+  &__bubble-row {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--space-4);
+  }
+
+  &__row--mine &__bubble-row {
+    flex-direction: row-reverse;
+  }
+
+  &__bubble {
+    @include t.typo("body-02-rg");
+    padding: var(--space-8) var(--space-12);
+    border-radius: var(--radius-4) var(--radius-16) var(--radius-16) var(--radius-16);
+    background-color: var(--color-bg-back);
+    color: var(--color-text-main);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+
+    img {
+      display: block;
+      max-width: 100%;
+      margin-bottom: var(--space-4);
+      border-radius: var(--radius-8);
+    }
+  }
+
+  &__row--mine &__bubble {
+    border-radius: var(--radius-16) var(--radius-4) var(--radius-16) var(--radius-16);
+    background-color: var(--color-primary-500);
+    color: var(--color-text-white);
+  }
+
+  &__time {
+    @include t.typo("body-04-rg");
+    flex-shrink: 0;
+    color: var(--color-text-disabled01);
+  }
+}
