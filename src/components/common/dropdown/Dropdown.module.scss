@@ -1,0 +1,65 @@
+@use "@/styles/typography" as t;
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+
+  &__trigger {
+    @include t.typo("body-02-rg");
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-4);
+    height: var(--tag-height);
+    padding: 0 var(--space-12);
+    border: 1px solid var(--color-stroke);
+    border-radius: var(--radius-8);
+    color: var(--color-text-main);
+    background-color: var(--color-bg-white);
+  }
+
+  &__placeholder {
+    color: var(--color-text-disabled01);
+  }
+
+  &__arrow {
+    width: var(--icon-16);
+    height: var(--icon-16);
+    color: var(--color-text-sub02);
+    transition: transform 0.15s;
+
+    &--open {
+      transform: rotate(180deg);
+    }
+  }
+
+  &__list {
+    position: absolute;
+    top: calc(100% + var(--space-4));
+    left: 0;
+    z-index: var(--z-dropdown);
+    min-width: 100%;
+    padding: var(--space-4) 0;
+    border: 1px solid var(--color-stroke);
+    border-radius: var(--radius-8);
+    background-color: var(--color-bg-white);
+    box-shadow: var(--shadow-popover);
+  }
+
+  &__option {
+    @include t.typo("body-02-rg");
+    width: 100%;
+    padding: var(--space-8) var(--space-12);
+    color: var(--color-text-sub01);
+    text-align: left;
+    white-space: nowrap;
+
+    &:hover {
+      background-color: var(--color-bg-back);
+    }
+
+    &--selected {
+      @include t.typo("body-02-sb");
+      color: var(--color-primary-700);
+    }
+  }
+}

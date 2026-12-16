@@ -1,0 +1,66 @@
+// 타이포그래피·효과 믹스인 (docs/DESIGN_TOKENS.md §2, §3)
+// 사용: @use "@/styles/typography" as t;  →  @include t.typo("body-02-rg");
+@use "sass:map";
+@use "sass:list";
+
+@mixin text($size, $line, $weight) {
+  font-family: var(--font-family);
+  font-size: $size;
+  line-height: $line;
+  font-weight: $weight;
+  letter-spacing: -0.025em;
+}
+
+$type-scale: (
+  "headline-03": (24px, 34px, 600),
+  "headline-04": (20px, 28px, 600),
+  "headline-06": (16px, 24px, 600),
+  "title-01-sb": (24px, 34px, 600),
+  "title-03-sb": (18px, 28px, 600),
+  "title-04-sb": (16px, 24px, 600),
+  "title-04-rg": (16px, 24px, 400),
+  "body-01-sb": (15px, 22px, 600),
+  "body-01-rg": (15px, 22px, 400),
+  "body-02-sb": (14px, 20px, 600),
+  "body-02-rg": (14px, 20px, 400),
+  "body-03-rg": (13px, 18px, 400),
+  "body-04-sb": (12px, 18px, 600),
+  "body-04-rg": (12px, 18px, 400),
+  "caption-01-sb": (13px, 18px, 600),
+  "caption-01-rg": (13px, 18px, 400),
+  "button-01-sb": (16px, 24px, 600),
+  "button-01-rg": (16px, 24px, 400),
+  "button-02-sb": (14px, 20px, 600),
+  "button-02-rg": (14px, 20px, 400),
+);
+
+@mixin typo($name) {
+  @if not map.has-key($type-scale, $name) {
+    @error "정의되지 않은 타이포 토큰: #{$name}";
+  }
+  $v: map.get($type-scale, $name);
+  @include text(list.nth($v, 1), list.nth($v, 2), list.nth($v, 3));
+}
+
+@mixin glass {
+  box-shadow: var(--shadow-glass-inset), var(--shadow-glass-outer);
+  backdrop-filter: blur(2px);
+}
+
+// 화면에는 안 보이지만 스크린리더는 읽는 텍스트
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@mixin focus-ring {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}

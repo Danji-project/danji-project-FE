@@ -1,0 +1,28 @@
+@use "@/styles/typography" as t;
+
+.tag {
+  @include t.typo("body-02-rg");
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-4);
+  height: var(--tag-height);
+  padding: 0 var(--space-16);
+  border: 1px solid var(--color-stroke);
+  border-radius: var(--radius-full);
+  color: var(--color-text-sub01);
+  background-color: var(--color-bg-white);
+  white-space: nowrap;
+
+  svg {
+    width: var(--icon-16);
+    height: var(--icon-16);
+  }
+
+  &--selected {
+    @include t.typo("body-02-sb");
+    border-color: var(--color-primary-500);
+    color: var(--color-primary-700);
+    background-color: var(--color-primary-100);
+  }
+}

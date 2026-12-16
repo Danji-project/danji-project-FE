@@ -1,0 +1,33 @@
+.toggle {
+  position: relative;
+  flex-shrink: 0;
+  width: var(--toggle-width);
+  height: var(--toggle-height);
+  border-radius: var(--radius-full);
+  background-color: var(--color-text-disabled02);
+  transition: background-color 0.2s;
+
+  &__thumb {
+    position: absolute;
+    top: var(--space-2);
+    left: var(--space-2);
+    width: var(--icon-16);
+    height: var(--icon-16);
+    border-radius: 50%;
+    background-color: var(--color-bg-white);
+    transition: transform 0.2s;
+  }
+
+  &[aria-checked="true"] {
+    background-color: var(--color-primary-500);
+  }
+
+  // 36 - 16 - 2×2 = 16
+  &[aria-checked="true"] &__thumb {
+    transform: translateX(var(--icon-16));
+  }
+
+  &:disabled {
+    opacity: 0.5;
+  }
+}

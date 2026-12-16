@@ -1,14 +1,14 @@
-import { Navigate } from "react-router-dom";
+import type { ReactElement } from "react";
+import { Navigate } from "react-router";
 
 interface ProtectedRouteProps {
-  element: React.ReactElement;
+  element: ReactElement;
 }
 
+// 로그인 여부 플래그만 확인한다 (인증 자체는 쿠키)
 const ProtectedRoute = ({ element }: ProtectedRouteProps) => {
-  // localStorage에서 로그인 상태 확인
   const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
 
-  // 로그인하지 않았으면 로그인 페이지로 리다이렉트
   if (!isLoggedIn) {
     return <Navigate to="/login" replace />;
   }

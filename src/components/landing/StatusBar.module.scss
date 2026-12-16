@@ -1,0 +1,44 @@
+@use "@/styles/typography" as t;
+
+.status-bar {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--statusbar-height);
+  padding: 0 var(--space-24) 0 var(--space-32);
+  color: var(--color-bg-black);
+  background-color: var(--color-bg-white);
+
+  &__time {
+    @include t.typo("body-01-sb");
+  }
+
+  &__notch {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 150px;
+    height: var(--space-24);
+    border-radius: 0 0 var(--radius-16) var(--radius-16);
+    background-color: var(--color-bg-black);
+    transform: translateX(-50%);
+  }
+
+  &__icons {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+
+    svg {
+      width: var(--icon-16);
+      height: var(--icon-16);
+    }
+  }
+
+  & &__battery {
+    width: var(--icon-24);
+    height: var(--icon-24);
+  }
+}

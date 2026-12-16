@@ -1,86 +1,18 @@
-// API 엔드포인트 정의
+// API 엔드포인트 (apiClient의 baseURL "/api" 뒤에 붙는 경로)
+// 백엔드(danji-project-BE) 컨트롤러의 @RequestMapping 기준.
+// 세부 엔드포인트는 기능을 연동할 때 new-api-hook 스킬로 추가한다.
 export const API_ENDPOINTS = {
-  // 인증 관련 엔드포인트
-  AUTH: {
-    LOGIN: "/login",
-    LOGOUT: "/logout",
-    REGISTER: "/users",
-    VERIFY_EMAIL: "/users/verify-email",
-    KAKAO_LOGIN: "/users",
-    CERTIFICATION: "/mail/certification-code/send",
+  MEMBER: "/member",
+  MAIL: "/mail",
+  APARTMENT: "/apartment",
+  SEARCH: "/search",
+  BOOKMARKS: "/bookmarks",
+  COMMUNITY: {
+    FEEDS: "/community/feeds",
   },
-
-  FIND:{
-    EMAIL: '/member/find-id',
-    RESET_PW: '/member/reset-password',
-  },
-  
-  // 사용자 관련 엔드포인트
-  USER: {
-    PROFILE: "/users/profile",
-    UPDATE_PROFILE: "/users/profile",
-    DELETE_ACCOUNT: "/users",
-    UPLOAD_PROFILE_IMAGE: "/member",
-    MEMBER: "/member",
-    UPDATE_MEMBER: "/member",
-    ADD_APART: "/member-apartments",
-    GETAPARTMENT: '/apartment',
-    GETCOMMUNITYFEED: '/community/feeds',
-  },
-
-  // 파일 업로드 관련 엔드포인트
-  UPLOAD: {
-    IMAGE: "/upload/image",
-    FILE: "/upload/file",
-    PROFILE_IMAGE: "/upload/profile-image",
-  },
-
-  // 게시판 관련 엔드포인트
-  BOARD: {
-    LIST: "/boards",
-    DETAIL: (id: string) => `/boards/${id}`,
-    CREATE: "/boards",
-    UPDATE: (id: string) => `/boards/${id}`,
-    DELETE: (id: string) => `/boards/${id}`,
-  },
-
-  // 댓글 관련 엔드포인트
-  COMMENT: {
-    LIST: (boardId: string) => `/boards/${boardId}/comments`,
-    CREATE: (boardId: string) => `/boards/${boardId}/comments`,
-    UPDATE: (boardId: string, commentId: string) =>
-      `/boards/${boardId}/comments/${commentId}`,
-    DELETE: (boardId: string, commentId: string) =>
-      `/boards/${boardId}/comments/${commentId}`,
-  },
-
-  // 반응(좋아요, 북마크 등) 관련 엔드포인트
-  REACTION: {
-    LIKE: (boardId: string) => `/boards/${boardId}/like`,
-    BOOKMARK: (boardId: string) => `/boards/${boardId}/bookmark`,
-  },
-
-  // 검색 관련 엔드포인트
-  SEARCH: {
-    DANJI: "/search",
-    POPULAR_KEYWORDS: "/search/popular-keywords",
-    RECENT_KEYWORDS: "/search/recent-keywords",
-    ADD_RECENT_KEYWORD: "/search/recent-keywords",
-    RECENT_APARTMENT: "/search/recent-apartment",
-  },
-
-  // 채팅 관련 엔드포인트
   CHAT: {
+    BASE: "/chat",
     REQUEST: "/chat/request",
-    APPROVE_REQUEST: "/chat/request",
-    REJECT_REQUEST: "/chat/request",
-    CANCEL_REQUEST: "/chat/request",
-    RECEIVED_REQUESTS: "/chat/request/received",
-    SENT_REQUESTS: "/chat/request/sent",
-    DIRECT_ROOMS: "/chat/direct",
-    GROUP_ROOMS: "/chat/group",
-    ROOM_DETAIL: "/chat/room",
-    SEARCH_USERS: "/users/search",
     WS_TOKEN: "/ws/token",
   },
-};
+} as const;

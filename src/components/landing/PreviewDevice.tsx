@@ -1,93 +1,34 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, type ReactNode } from "react";
+import { DeviceScreenContext } from "@/hooks/DeviceScreenContext";
+import { useIsMobile } from "@/hooks/useIsMobile";
 import StatusBar from "./StatusBar";
-import { useUserInfoMutation } from "../../hooks/useUserInfoMutation";
-import Spinners from "../common/spinners/Spinners";
-import { useSidebarStore } from "../../stores/sidebarStore";
-import { usePendingStore } from "../../stores/usePendingStore";
-import { useRootPositionStore } from "../../stores/rootPositionStore";
-import TextModal from "../common/text-modal/TextModal";
+import styles from "./PreviewDevice.module.scss";
 
-const PreviewDevice = ({ children }: { children: React.ReactNode }) => {
-  const { userInfoPending } = useUserInfoMutation();
-  const {
-    apartChatBlack,
-    profilePending,
-    modalPending,
-    findPending,
-    isLoginPending,
-    registerDimmed,
-  } = usePendingStore();
+interface PreviewDeviceProps {
+  children: ReactNode;
+}
 
-  const { isOpen: sidebarOpen } = useSidebarStore();
-  const { setPositionTop, setPositionLeft } = useRootPositionStore();
-  const [isMobile, setIsMobile] = useState(false);
-  const previewRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const checkIsMobile = () => {
-      setIsMobile(window.innerWidth < 920);
-    };
-
-    checkIsMobile();
-    window.addEventListener("resize", checkIsMobile);
-    return () => window.removeEventListener("resize", checkIsMobile);
-  }, []);
-
-  useEffect(() => {
-    const updatePosition = () => {
-      if (previewRef.current) {
-        const rect = previewRef.current.getBoundingClientRect();
-        setPositionTop(rect.top + rect.height / 2);
-        setPositionLeft(rect.left + rect.width / 2);
-      }
-    };
-
-    updatePosition();
-    window.addEventListener("resize", updatePosition);
-    window.addEventListener("scroll", updatePosition);
-    return () => {
-      window.removeEventListener("resize", updatePosition);
-      window.removeEventListener("scroll", updatePosition);
-    };
-  }, [setPositionTop, setPositionLeft]);
+// 데스크톱: 390×698 기기 프레임 + 상태바·홈 인디케이터 장식, 본문만 스크롤
+// 모바일(920px 미만): 전체 화면, 상태바 대신 safe-area 여백
+const PreviewDevice = ({ children }: PreviewDeviceProps) => {
+  const isMobile = useIsMobile();
+  const [screen, setScreen] = useState<HTMLDivElement | null>(null);
 
   return (
     <div
-      ref={previewRef}
-      className={`preview-device ${
-        userInfoPending ||
-        sidebarOpen ||
-        apartChatBlack ||
-        profilePending ||
-        modalPending ||
-        isLoginPending ||
-        registerDimmed ||
-        findPending
-          ? "of-hidden"
-          : ""
-      }`}
+      className={`${styles["device"]} ${isMobile ? styles["device--mobile"] : ""}`}
     >
-      {(userInfoPending || isLoginPending || findPending) && (
-        <div className="div-background-black">
-          <Spinners />
+      {!isMobile && <StatusBar />}
+      <div ref={setScreen} className={styles["device__screen"]}>
+        <div id="device-scroll" className={styles["device__scroll"]}>
+          <DeviceScreenContext value={screen}>{children}</DeviceScreenContext>
+        </div>
+      </div>
+      {!isMobile && (
+        <div className={styles["device__home-indicator"]} aria-hidden="true">
+          <span />
         </div>
       )}
-      {(sidebarOpen ||
-        apartChatBlack ||
-        profilePending ||
-        modalPending ||
-        registerDimmed) && (
-        <div
-          className={`div-background-black-2 ${
-            isMobile ? "mobile-background-black-2" : ""
-          }`}
-        ></div>
-      )}
-      {modalPending && <TextModal text="" usingConfirm={true} />}
-      <div className="app-container">
-        <StatusBar />
-        {children}
-      </div>
     </div>
   );
 };

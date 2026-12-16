@@ -1,0 +1,55 @@
+@use "@/styles/typography" as t;
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  width: 100%;
+  height: var(--search-height);
+  padding: 0 var(--space-12) 0 var(--space-16);
+  border-radius: var(--radius-full);
+  background-color: var(--color-bg-back);
+  box-shadow: var(--shadow-blue);
+
+  &__input {
+    @include t.typo("body-02-rg");
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+
+    &::placeholder {
+      color: var(--color-text-disabled02);
+    }
+
+    // 브라우저 기본 지우기 버튼 숨김
+    &::-webkit-search-cancel-button {
+      display: none;
+    }
+  }
+
+  &__clear,
+  &__submit {
+    display: flex;
+    flex-shrink: 0;
+
+    svg {
+      width: var(--icon-24);
+      height: var(--icon-24);
+    }
+  }
+
+  &__clear {
+    color: var(--color-text-disabled02);
+
+    svg {
+      width: var(--icon-16);
+      height: var(--icon-16);
+    }
+  }
+
+  &__submit {
+    color: var(--color-primary-500);
+  }
+}
