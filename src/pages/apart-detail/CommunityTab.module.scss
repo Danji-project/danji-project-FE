@@ -1,0 +1,22 @@
+@use "@/styles/typography" as t;
+
+.community {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  // FAB에 마지막 글이 가리지 않도록
+  padding-bottom: calc(var(--fab-size) + var(--space-32));
+
+  &__toolbar {
+    display: flex;
+    justify-content: flex-end;
+    padding: var(--space-12) var(--page-padding-x) 0;
+  }
+
+  &__status {
+    @include t.typo("body-03-rg");
+    padding: var(--space-20);
+    color: var(--color-text-disabled01);
+    text-align: center;
+  }
+}

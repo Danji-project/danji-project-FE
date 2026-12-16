@@ -1,4 +1,10 @@
 import { Navigate, Route, Routes } from "react-router";
+import ApartDetailLayout from "@/pages/apart-detail/ApartDetailLayout";
+import ApartInfoTab from "@/pages/apart-detail/ApartInfoTab";
+import CommunityTab from "@/pages/apart-detail/CommunityTab";
+import PreparingTab from "@/pages/apart-detail/PreparingTab";
+import FeedDetail from "@/pages/feed-detail/FeedDetail";
+import FeedWrite from "@/pages/feed-write/FeedWrite";
 import FindAccount from "@/pages/find-account/FindAccount";
 import LoginPage from "@/pages/login/LoginPage";
 import MainPage from "@/pages/main/MainPage";
@@ -11,6 +17,7 @@ import SearchInit from "@/pages/search-init/SearchInit";
 import SearchResult from "@/pages/search-result/SearchResult";
 import UiPreview from "@/pages/ui-preview/UiPreview";
 import AuthRoutes from "./AuthRoutes";
+import ProtectedRoute from "./ProtectedRoute";
 
 const AppRoutes = () => {
   return (
@@ -20,6 +27,28 @@ const AppRoutes = () => {
       <Route path="/search" element={<Navigate to="/search/search-init" replace />} />
       <Route path="/search/search-init" element={<SearchInit />} />
       <Route path="/search/result" element={<SearchResult />} />
+
+      {/* 단지상세: 탭마다 하위 라우트 */}
+      <Route path="/apart-info/:apartmentId" element={<ApartDetailLayout />}>
+        <Route index element={<ApartInfoTab />} />
+        <Route path="community" element={<CommunityTab />} />
+        <Route path="facility" element={<PreparingTab title="시설 정보는 준비 중이에요" />} />
+        <Route path="notice" element={<PreparingTab title="공지사항은 준비 중이에요" />} />
+      </Route>
+
+      {/* 로그인 필요 (상세·댓글은 서버가 로그인 사용자 기준으로 응답) */}
+      <Route
+        path="/apart-info/:apartmentId/detail/:feedId"
+        element={<ProtectedRoute element={<FeedDetail />} />}
+      />
+      <Route
+        path="/apart-info/:apartmentId/write"
+        element={<ProtectedRoute element={<FeedWrite />} />}
+      />
+      <Route
+        path="/apart-info/:apartmentId/write/:feedId"
+        element={<ProtectedRoute element={<FeedWrite />} />}
+      />
 
       {/* 비로그인 전용 */}
       <Route element={<AuthRoutes />}>

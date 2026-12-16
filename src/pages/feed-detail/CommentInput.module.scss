@@ -1,0 +1,75 @@
+@use "@/styles/typography" as t;
+
+.comment-input {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--z-header);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-12) var(--page-padding-x);
+  border-top: 1px solid var(--color-stroke);
+  background-color: var(--color-bg-white);
+
+  &__reply,
+  &__warning {
+    @include t.typo("body-04-rg");
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__reply {
+    color: var(--color-text-sub02);
+
+    button {
+      display: flex;
+
+      svg {
+        width: var(--icon-16);
+        height: var(--icon-16);
+      }
+    }
+  }
+
+  &__warning {
+    color: var(--color-warning);
+  }
+
+  &__row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    height: var(--search-height);
+    padding: 0 var(--space-12) 0 var(--space-16);
+    border-radius: var(--radius-full);
+    background-color: var(--color-bg-back);
+  }
+
+  &__field {
+    @include t.typo("body-02-rg");
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+
+    &::placeholder {
+      color: var(--color-text-disabled02);
+    }
+  }
+
+  &__submit {
+    display: flex;
+    color: var(--color-primary-500);
+
+    &:disabled {
+      color: var(--color-text-disabled02);
+    }
+
+    svg {
+      width: var(--icon-24);
+      height: var(--icon-24);
+    }
+  }
+}
