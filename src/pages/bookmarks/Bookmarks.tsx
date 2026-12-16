@@ -14,7 +14,7 @@ import {
   useRemoveFeedBookmark,
   type FeedBookmark,
 } from "@/hooks/useBookmark";
-import type { FeedSummary } from "@/hooks/useFeeds";
+import type { FeedItemData } from "@/hooks/useFeeds";
 import { useInfiniteScroll } from "@/hooks/useInfiniteScroll";
 import Header from "@/layouts/Header";
 import PageLayout from "@/layouts/PageLayout";
@@ -30,7 +30,7 @@ const TABS: TabItem<BookmarkTab>[] = [
 ];
 
 // 즐겨찾기 응답에는 좋아요 여부가 없어 false로 둔다
-const toFeedSummary = (bookmark: FeedBookmark): FeedSummary => ({
+const toFeedSummary = (bookmark: FeedBookmark): FeedItemData => ({
   feedId: bookmark.feedId,
   memberId: bookmark.memberId,
   nickName: bookmark.nickname,

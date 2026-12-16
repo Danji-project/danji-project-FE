@@ -4,8 +4,12 @@
   display: flex;
   flex: 1;
   flex-direction: column;
+  padding-bottom: var(--space-20);
+
   // FAB에 마지막 글이 가리지 않도록
-  padding-bottom: calc(var(--fab-size) + var(--space-32));
+  &--writable {
+    padding-bottom: calc(var(--fab-size) + var(--space-32));
+  }
 
   &__toolbar {
     display: flex;

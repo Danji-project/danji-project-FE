@@ -1,11 +1,11 @@
 import { IoChatbubbleOutline, IoEyeOutline, IoHeart, IoHeartOutline } from "react-icons/io5";
 import { Link } from "react-router";
-import type { FeedSummary } from "@/hooks/useFeeds";
+import type { FeedItemData } from "@/hooks/useFeeds";
 import { formatRelativeTime } from "@/utils/date";
 import styles from "./FeedItem.module.scss";
 
 interface FeedItemProps {
-  feed: FeedSummary;
+  feed: FeedItemData;
   to: string;
 }
 
