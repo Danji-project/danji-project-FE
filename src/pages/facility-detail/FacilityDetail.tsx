@@ -1,13 +1,17 @@
 import type { ReactNode } from "react";
 import { IoBusiness } from "react-icons/io5";
-import { useParams } from "react-router";
+import { useNavigate, useParams } from "react-router";
 import Badge from "@/components/common/badge/Badge";
+import BottomCta from "@/components/common/bottom-cta/BottomCta";
+import Button from "@/components/common/button/Button";
 import ResultView from "@/components/common/result-view/ResultView";
 import { useFacilityDetail, type FacilityDetail as Facility } from "@/hooks/useFacility";
 import Header from "@/layouts/Header";
 import PageLayout from "@/layouts/PageLayout";
+import { useAuthStore } from "@/stores/useAuthStore";
 import { getErrorMessage, getErrorStatus } from "@/utils/apiError";
 import { formatFee, formatMinutes, formatOpenHours } from "@/utils/facility";
+import { reservePath } from "@/utils/reservation";
 import styles from "./FacilityDetail.module.scss";
 
 type InfoRow = [label: string, value: ReactNode];
@@ -58,10 +62,19 @@ const Photos = ({ facility }: { facility: Facility }) => {
   );
 };
 
-// Figma `시설정보 상세`: 사진, 분류·예약 가능 여부, 소개, 이용 정보
+// Figma `시설정보 상세`: 사진, 분류·예약 가능 여부, 소개, 이용 정보, 예약하기
 const FacilityDetail = () => {
-  const { facilityId } = useParams();
+  const { apartmentId, facilityId } = useParams();
   const { data: facility, error, isPending, isError } = useFacilityDetail(Number(facilityId));
+  const isLoggedIn = useAuthStore((s) => s.isLoggedIn);
+  const navigate = useNavigate();
+
+  // 예약은 로그인한 입주민만 (입주민 여부는 서버가 확인)
+  const reserve = () => {
+    const to = reservePath(Number(apartmentId), Number(facilityId));
+    if (isLoggedIn) navigate(to);
+    else navigate("/login", { state: { from: to } });
+  };
 
   const renderBody = () => {
     if (isPending) return <p className={styles["facility-detail__status"]}>불러오는 중…</p>;
@@ -103,7 +116,18 @@ const FacilityDetail = () => {
   };
 
   return (
-    <PageLayout header={<Header title={facility?.name ?? "시설 정보"} />}>{renderBody()}</PageLayout>
+    <PageLayout
+      header={<Header title={facility?.name ?? "시설 정보"} />}
+      footer={
+        facility?.reservable ? (
+          <BottomCta>
+            <Button onClick={reserve}>예약하기</Button>
+          </BottomCta>
+        ) : undefined
+      }
+    >
+      {renderBody()}
+    </PageLayout>
   );
 };
 

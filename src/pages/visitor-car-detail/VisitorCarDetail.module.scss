@@ -1,0 +1,43 @@
+@use "@/styles/typography" as t;
+
+.visitor-car-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+  padding-bottom: var(--space-32);
+
+  // 번호판 강조 영역
+  &__plate {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    align-items: center;
+    padding: var(--space-24) var(--space-16);
+    border-radius: var(--radius-12);
+    background-color: var(--color-primary-100);
+
+    svg {
+      width: var(--space-40);
+      height: var(--space-40);
+      color: var(--color-primary-500);
+    }
+
+    strong {
+      @include t.typo("headline-04");
+      color: var(--color-text-main);
+      letter-spacing: 0.05em;
+    }
+  }
+
+  &__status {
+    @include t.typo("body-03-rg");
+    padding: var(--space-20);
+    color: var(--color-text-disabled01);
+    text-align: center;
+  }
+
+  a {
+    color: var(--color-primary-600);
+    text-decoration: underline;
+  }
+}

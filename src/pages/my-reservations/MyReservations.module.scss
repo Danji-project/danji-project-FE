@@ -1,0 +1,64 @@
+@use "@/styles/typography" as t;
+
+.my-reservations {
+  &__item {
+    display: flex;
+    gap: var(--space-12);
+    align-items: center;
+    padding: var(--space-16) var(--page-padding-x);
+    border-bottom: 1px solid var(--color-stroke);
+  }
+
+  &__text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--space-4);
+    min-width: 0;
+  }
+
+  &__title {
+    display: flex;
+    gap: var(--space-8);
+    align-items: center;
+
+    h3 {
+      @include t.typo("body-01-sb");
+      overflow: hidden;
+      color: var(--color-text-main);
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+  }
+
+  &__meta {
+    @include t.typo("body-03-rg");
+    color: var(--color-text-sub01);
+  }
+
+  &__location {
+    @include t.typo("body-04-rg");
+    color: var(--color-text-sub02);
+  }
+
+  &__chevron {
+    flex-shrink: 0;
+    width: var(--icon-16);
+    height: var(--icon-16);
+    color: var(--color-text-disabled01);
+  }
+
+  &__status {
+    @include t.typo("body-03-rg");
+    padding: var(--space-20);
+    color: var(--color-text-disabled01);
+    text-align: center;
+  }
+
+  &__result {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: var(--page-padding-top) var(--page-padding-x);
+  }
+}

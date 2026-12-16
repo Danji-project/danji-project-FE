@@ -1,0 +1,28 @@
+@use "@/styles/typography" as t;
+
+.info-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: var(--space-20) var(--space-16);
+  border: 1px solid var(--color-stroke);
+  border-radius: var(--radius-12);
+
+  &__row {
+    display: grid;
+    grid-template-columns: var(--info-label-width) minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+
+  &__label {
+    @include t.typo("body-02-rg");
+    color: var(--color-text-sub02);
+  }
+
+  &__value {
+    @include t.typo("body-02-sb");
+    color: var(--color-text-main);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+}
