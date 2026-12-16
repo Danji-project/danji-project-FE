@@ -20,7 +20,10 @@ import RegisterSuccess from "@/pages/register-success/RegisterSuccess";
 import ResetPassword from "@/pages/reset-password/ResetPassword";
 import SearchInit from "@/pages/search-init/SearchInit";
 import SearchResult from "@/pages/search-result/SearchResult";
+import Settings from "@/pages/settings/Settings";
 import UiPreview from "@/pages/ui-preview/UiPreview";
+import Withdraw from "@/pages/withdraw/Withdraw";
+import WithdrawComplete from "@/pages/withdraw-complete/WithdrawComplete";
 import AuthRoutes from "./AuthRoutes";
 import ProtectedRoute from "./ProtectedRoute";
 
@@ -59,6 +62,10 @@ const AppRoutes = () => {
       <Route path="/my-page" element={<ProtectedRoute element={<MyPage />} />} />
       <Route path="/my-page/profile" element={<ProtectedRoute element={<ProfileEdit />} />} />
       <Route path="/apart-setting" element={<ProtectedRoute element={<ApartSetting />} />} />
+      <Route path="/settings" element={<ProtectedRoute element={<Settings />} />} />
+      <Route path="/settings/withdraw" element={<ProtectedRoute element={<Withdraw />} />} />
+      {/* 탈퇴 직후 로그아웃 상태에서 보는 화면 */}
+      <Route path="/withdraw-complete" element={<WithdrawComplete />} />
 
       {/* 비로그인 전용 */}
       <Route element={<AuthRoutes />}>

@@ -29,3 +29,12 @@ export const useUpdateProfile = () => {
     onSuccess: () => queryClient.invalidateQueries({ queryKey: myInfoKey }),
   });
 };
+
+// 회원 탈퇴. 비밀번호가 틀리면 서버가 500 "비밀번호가 일치하지 않습니다."를 준다
+// (소셜 로그인 계정은 비밀번호가 없어 서버에서 탈퇴할 수 없다)
+export const useDeleteAccount = () =>
+  useMutation({
+    mutationFn: async (password: string) => {
+      await apiClient.delete(API_ENDPOINTS.MEMBER.BASE, { data: { password } });
+    },
+  });
