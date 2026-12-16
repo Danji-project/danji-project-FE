@@ -1,0 +1,47 @@
+@use "@/styles/typography" as t;
+
+.settings {
+  display: flex;
+  flex-direction: column;
+
+  &__section {
+    padding: var(--space-16) var(--page-padding-x);
+    border-bottom: var(--space-8) solid var(--color-bg-back);
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  &__title {
+    @include t.typo("body-03-rg");
+    margin-bottom: var(--space-4);
+    color: var(--color-text-sub02);
+  }
+
+  &__item,
+  &__item--muted {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: var(--space-12) 0;
+    text-align: left;
+
+    svg {
+      width: var(--icon-16);
+      height: var(--icon-16);
+      color: var(--color-text-disabled02);
+    }
+  }
+
+  &__item {
+    @include t.typo("body-01-rg");
+    color: var(--color-text-main);
+  }
+
+  &__item--muted {
+    @include t.typo("body-02-rg");
+    color: var(--color-text-disabled01);
+  }
+}
