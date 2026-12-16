@@ -25,6 +25,10 @@ export const API_ENDPOINTS = {
   APARTMENT: {
     BASE: "/apartment",
     DETAIL: (apartmentId: number) => `/apartment/${apartmentId}`,
+    FACILITIES: (apartmentId: number) => `/apartment/${apartmentId}/facilities`,
+  },
+  FACILITIES: {
+    DETAIL: (facilityId: number) => `/facilities/${facilityId}`,
   },
   SEARCH: {
     APARTMENTS: "/search",
