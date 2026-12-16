@@ -25,10 +25,14 @@ export const isName = (value: string) => {
 /** 닉네임 2~10자 */
 export const isNickname = isName;
 
-/** 숫자만 남김 (휴대폰 번호·인증번호 입력) */
 /** 차량 번호 (12가3456, 123가4567). 공백은 빼고 검사 */
 export const isCarNumber = (value: string) => /^\d{2,3}[가-힣]\d{4}$/.test(value.replace(/\s/g, ""));
 
+/** 방문 차량 번호: 지역 표기가 붙은 옛 번호판(서울12가3456)도 허용 (서버 VisitorCarService와 같은 규칙) */
+export const isVisitorCarNumber = (value: string) =>
+  /^([가-힣]{2})?\d{2,3}[가-힣]\d{4}$/.test(value.replace(/\s/g, ""));
+
+/** 숫자만 남김 (휴대폰 번호·인증번호 입력) */
 export const onlyDigits = (value: string) => value.replace(/\D/g, "");
 
 export const VALIDATION_MESSAGE = {
@@ -39,4 +43,5 @@ export const VALIDATION_MESSAGE = {
   NAME: "이름은 2~10자로 입력해 주세요.",
   NICKNAME: "닉네임은 2~10자로 입력해 주세요.",
   CAR_NUMBER: "차량 번호 형식이 올바르지 않습니다. (예: 12가3456)",
+  VISITOR_CAR_NUMBER: "차량 번호 형식이 올바르지 않습니다. (예: 12가3456, 서울12가3456)",
 } as const;
