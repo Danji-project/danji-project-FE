@@ -18,6 +18,7 @@ const SECTIONS = [
     title: "활동",
     items: [
       { label: "즐겨찾기", to: "/bookmarks" },
+      { label: "시설 예약 내역", to: "/my-reservations" },
       { label: "채팅·대화 요청", to: "/chatting" },
     ],
   },
