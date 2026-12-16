@@ -1,0 +1,56 @@
+@use "@/styles/typography" as t;
+
+.feed-write {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+  padding-bottom: var(--space-24);
+
+  &__field {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+
+  &__label {
+    @include t.typo("body-02-sb");
+    color: var(--color-text-main);
+  }
+
+  &__textarea {
+    @include t.typo("body-01-rg");
+    min-height: calc(var(--apart-photo-height) + var(--space-40));
+    padding: var(--space-12) var(--space-16) var(--space-32);
+    border: 1px solid var(--color-stroke);
+    border-radius: var(--radius-8);
+    color: var(--color-text-main);
+    resize: vertical;
+
+    &::placeholder {
+      color: var(--color-text-disabled02);
+    }
+
+    &:focus {
+      border-color: var(--color-primary-500);
+      outline: none;
+    }
+
+    &[aria-invalid="true"] {
+      border-color: var(--color-warning);
+    }
+  }
+
+  &__counter {
+    @include t.typo("body-04-rg");
+    position: absolute;
+    right: var(--space-12);
+    bottom: var(--space-8);
+    color: var(--color-text-disabled01);
+  }
+
+  &__warning {
+    @include t.typo("body-03-rg");
+    color: var(--color-warning);
+  }
+}

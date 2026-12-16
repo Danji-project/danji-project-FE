@@ -31,9 +31,16 @@ export const API_ENDPOINTS = {
   BOOKMARKS: {
     APARTMENTS: "/bookmarks/apartments",
     APARTMENT: (apartmentId: number) => `/bookmarks/apartments/${apartmentId}`,
+    FEED: (feedId: number) => `/bookmarks/feeds/${feedId}`,
   },
   COMMUNITY: {
     FEEDS: "/community/feeds",
+    FEED: (feedId: number) => `/community/feeds/${feedId}`,
+    FEED_VIEW: (feedId: number) => `/community/feeds/${feedId}/view`,
+    REACTIONS: (feedId: number) => `/community/${feedId}/reactions`,
+    COMMENTS: (feedId: number) => `/community/feeds/${feedId}/comments`,
+    COMMENT: (feedId: number, commentId: number) =>
+      `/community/feeds/${feedId}/comments/${commentId}`,
   },
   CHAT: {
     BASE: "/chat",

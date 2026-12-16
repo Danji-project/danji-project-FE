@@ -1,0 +1,24 @@
+.avatar {
+  flex-shrink: 0;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+
+  &--32 {
+    width: var(--avatar-32);
+    height: var(--avatar-32);
+  }
+
+  &--40 {
+    width: var(--avatar-40);
+    height: var(--avatar-40);
+  }
+
+  &--64 {
+    width: var(--avatar-64);
+    height: var(--avatar-64);
+  }
+
+  &--empty {
+    color: var(--color-primary-300);
+  }
+}
