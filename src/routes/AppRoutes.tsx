@@ -3,6 +3,7 @@ import ApartDetailLayout from "@/pages/apart-detail/ApartDetailLayout";
 import ApartInfoTab from "@/pages/apart-detail/ApartInfoTab";
 import CommunityTab from "@/pages/apart-detail/CommunityTab";
 import PreparingTab from "@/pages/apart-detail/PreparingTab";
+import ApartSetting from "@/pages/apart-setting/ApartSetting";
 import ChatHome from "@/pages/chat-home/ChatHome";
 import ChatRoom from "@/pages/chat-room/ChatRoom";
 import FeedDetail from "@/pages/feed-detail/FeedDetail";
@@ -10,7 +11,9 @@ import FeedWrite from "@/pages/feed-write/FeedWrite";
 import FindAccount from "@/pages/find-account/FindAccount";
 import LoginPage from "@/pages/login/LoginPage";
 import MainPage from "@/pages/main/MainPage";
+import MyPage from "@/pages/my-page/MyPage";
 import OAuthRedirect from "@/pages/oauth-redirect/OAuthRedirect";
+import ProfileEdit from "@/pages/profile-edit/ProfileEdit";
 import RegisterAccount from "@/pages/register-account/RegisterAccount";
 import RegisterEmail from "@/pages/register-email/RegisterEmail";
 import RegisterSuccess from "@/pages/register-success/RegisterSuccess";
@@ -53,6 +56,9 @@ const AppRoutes = () => {
       />
       <Route path="/chatting" element={<ProtectedRoute element={<ChatHome />} />} />
       <Route path="/chatting/room/:roomId" element={<ProtectedRoute element={<ChatRoom />} />} />
+      <Route path="/my-page" element={<ProtectedRoute element={<MyPage />} />} />
+      <Route path="/my-page/profile" element={<ProtectedRoute element={<ProfileEdit />} />} />
+      <Route path="/apart-setting" element={<ProtectedRoute element={<ApartSetting />} />} />
 
       {/* 비로그인 전용 */}
       <Route element={<AuthRoutes />}>

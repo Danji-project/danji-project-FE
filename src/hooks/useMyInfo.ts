@@ -36,3 +36,7 @@ export const useMyInfo = (enabled: boolean) =>
     enabled,
     staleTime: 5 * 60 * 1000,
   });
+
+// 서버가 차량 번호를 쉼표로 이어 저장해, 없으면 "" 하나가 올 수 있어 걸러 낸다
+export const carNumbersOf = (me: MyInfo) =>
+  (me.carNumbers ?? []).filter((car) => car.trim() !== "");

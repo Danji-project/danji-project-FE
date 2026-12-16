@@ -1,0 +1,124 @@
+@use "@/styles/typography" as t;
+
+.apart-setting {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+  padding-bottom: var(--space-24);
+
+  &__picker {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+  }
+
+  &__hint {
+    @include t.typo("body-03-rg");
+    padding: var(--space-24) 0;
+    color: var(--color-text-disabled01);
+    text-align: center;
+  }
+
+  &__results {
+    display: flex;
+    flex-direction: column;
+
+    button {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      width: 100%;
+      padding: var(--space-12) 0;
+      border-bottom: 1px solid var(--color-stroke);
+      text-align: left;
+    }
+
+    strong {
+      @include t.typo("body-01-sb");
+      color: var(--color-text-main);
+    }
+
+    span {
+      @include t.typo("body-04-rg");
+      color: var(--color-text-sub02);
+    }
+  }
+
+  &__selected {
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+    padding: var(--space-16);
+    border-radius: var(--radius-12);
+    background-color: var(--color-primary-100);
+
+    div {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    strong {
+      @include t.typo("body-01-sb");
+      color: var(--color-text-main);
+    }
+
+    span {
+      @include t.typo("body-04-rg");
+      color: var(--color-text-sub01);
+    }
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-12);
+  }
+
+  &__cars {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    border: none;
+
+    legend {
+      @include t.typo("body-02-sb");
+      margin-bottom: var(--space-8);
+      color: var(--color-text-main);
+    }
+  }
+
+  &__car-remove {
+    display: flex;
+    color: var(--color-text-disabled01);
+
+    svg {
+      width: var(--icon-16);
+      height: var(--icon-16);
+    }
+  }
+
+  &__car-add {
+    @include t.typo("body-02-sb");
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+    height: var(--button-height-m);
+    border: 1px dashed var(--color-stroke);
+    border-radius: var(--radius-8);
+    color: var(--color-text-sub01);
+
+    svg {
+      width: var(--icon-16);
+      height: var(--icon-16);
+    }
+  }
+
+  &__done-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-8);
+  }
+}
